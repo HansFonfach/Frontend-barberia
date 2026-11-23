@@ -47,6 +47,8 @@ import CancelarInvitado from "views/invitados/pages/CancelarInvitado";
 import ClasePruebaInvitado from "views/invitados/pages/ClasePruebaInvitado";
 import ReservarMesa from "views/publico/ReservarMesa";
 import CancelarReservaMesa from "views/publico/CancelarReservaMesa";
+import ReservarCancha from "views/publico/ReservarCancha";
+import CancelarReservaCancha from "views/publico/CancelarReservaCancha";
 import BajaPromociones from "views/publico/BajaPromociones";
 import AsistenciaMesa from "views/publico/AsistenciaMesa";
 import ContratarPlanInvitado from "views/invitados/pages/ContratarPlanInvitado";
@@ -215,6 +217,23 @@ root.render(
             element={
               <EmpresaWrapper>
                 <ReservarMesa />
+              </EmpresaWrapper>
+            }
+          />
+          {/* Canchas (recintos deportivos): reservar sin cuenta y cancelar con el link del correo */}
+          <Route
+            path="/:slug/reservar-cancha"
+            element={
+              <EmpresaWrapper>
+                <ReservarCancha />
+              </EmpresaWrapper>
+            }
+          />
+          <Route
+            path="/:slug/cancelar-reserva-cancha"
+            element={
+              <EmpresaWrapper>
+                <CancelarReservaCancha />
               </EmpresaWrapper>
             }
           />

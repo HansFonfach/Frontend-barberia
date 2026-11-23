@@ -8,6 +8,7 @@ import { seoNegocio, useSeo } from "utils/seo";
 
 import LandingGimnasio from "components/landing/LandingGimnasio";
 import LandingRestaurante from "components/landing/LandingRestaurante";
+import LandingCancha from "components/landing/LandingCancha";
 import LandingNegocio from "components/landing/LandingNegocio";
 import LandingClasica from "components/landing/LandingClasica";
 import "@fortawesome/fontawesome-free/css/all.min.css";
@@ -92,6 +93,11 @@ const Landing = () => {
   // 🍽️ Bares y restaurantes: landing propio centrado en reservar mesa
   if (empresa.rubro === "restaurante") {
     return <LandingRestaurante empresa={empresa} slug={slug} />;
+  }
+
+  // ⚽ Recintos deportivos: landing propio centrado en reservar cancha
+  if (empresa.rubro === "cancha") {
+    return <LandingCancha empresa={empresa} slug={slug} navigate={navigate} />;
   }
 
   if (empresa.rubro === "gimnasio") {

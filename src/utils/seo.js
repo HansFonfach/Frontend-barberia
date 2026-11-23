@@ -26,6 +26,7 @@ const TIPO_SCHEMA = {
   psicologia: "MedicalBusiness",
   tatuajes: "TattooParlor",
   restaurante: "Restaurant",
+  cancha: "SportsActivityLocation",
 };
 
 const ETIQUETA_RUBRO = {
@@ -46,6 +47,7 @@ const ETIQUETA_RUBRO = {
   psicologia: "Psicología",
   tatuajes: "Estudio de tatuajes",
   restaurante: "Bar y restaurante",
+  cancha: "Cancha de fútbol",
 };
 
 const recortar = (texto, max = 158) => {
@@ -75,6 +77,7 @@ const pesosCL = (n) => `$${Number(n).toLocaleString("es-CL")}`;
 
 const ACCION_POR_RUBRO = {
   restaurante: { texto: "Reserva tu mesa", ruta: "reservar-mesa" },
+  cancha: { texto: "Reserva tu cancha", ruta: "reservar-cancha" },
   gimnasio: { texto: "Agenda tu clase", ruta: "clase-de-prueba" },
 };
 

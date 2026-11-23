@@ -20,7 +20,7 @@
 // activos (requiereModulo) y las comunes (todosLosRubros). Así un rubro
 // nuevo no hereda decenas de pantallas que no le sirven, sin tener que
 // agregarlo a cada excludeRubros.
-export const RUBROS_MENU_PROPIO = ["restaurante"];
+export const RUBROS_MENU_PROPIO = ["restaurante", "cancha"];
 
 const tienePermiso = (ruta, { user, slug, empresa }) => {
   if (ruta.soloAdmin && !user?.esAdmin) return false;

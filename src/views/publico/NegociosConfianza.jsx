@@ -27,6 +27,7 @@ const CATEGORIAS = {
   masajes: { label: "Masajes", color: "#7209b7" },
   tatuajes: { label: "Tatuajes", color: "#1a1a2e" },
   restaurante: { label: "Bar · Restaurante", color: "#9a6a2c", accion: "Reservar mesa" },
+  cancha: { label: "Cancha de fútbol", color: "#0b7a3e", accion: "Reservar cancha" },
   otros: { label: "Negocio", color: "#6c757d" },
 };
 

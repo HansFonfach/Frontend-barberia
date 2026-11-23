@@ -32,6 +32,7 @@ const RUBROS = {
   consultorio: "Consulta médica",
   dental: "Clínica dental",
   tatuajes: "Estudio de tatuajes",
+  cancha: "Cancha de fútbol",
 };
 
 /* ───────── colores ───────── */
@@ -147,7 +148,9 @@ const parrafosPlan = (texto) =>
     .map((l) => l.trim())
     .filter(Boolean);
 
-const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], theme, navigate }) => {
+// `textos` permite reusar esta página en otros rubros (ej. canchas) cambiando
+// solo el link de reserva, los textos y agregando una sección propia (`extra`).
+const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], theme, navigate, textos = {} }) => {
   const barberia = esEstiloBarberia(empresa, slug);
   const oscuro = barberia || esEstiloOscuro(empresa);
   const acento = barberia ? PALETA_BARBERIA.oro : acentoPara(theme?.primary, oscuro);
@@ -268,7 +271,9 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
 
   const rubro = RUBROS[String(empresa.rubro || empresa.tipo || "").toLowerCase().trim()] || "";
   const ciudad = String(empresa.ciudad || "").trim();
-  const reservar = () => navigate(`/${slug}/reservar`);
+  const reservar = () => navigate(textos.urlReserva || `/${slug}/reservar`);
+  const txtReservarMio = textos.reservarMio || "Reservar mi hora";
+  const horarios = textos.horario || empresa.horarios;
   const irA = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   const instagram = urlInstagram(empresa.redes?.instagram);
   const whatsapp = telefonoWhatsapp(empresa.telefono);
@@ -349,7 +354,7 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
             <span>{empresa.nombre}</span>
           </button>
           <div className="ln-menu">
-            <button type="button" onClick={() => irA("servicios")}>Servicios</button>
+            <button type="button" onClick={() => irA("servicios")}>{textos.menuServicios || "Servicios"}</button>
             {planes.length > 0 && <button type="button" onClick={() => irA("planes")}>Planes</button>}
             {profesionales.length > 0 && <button type="button" onClick={() => irA("equipo")}>Equipo</button>}
             {empresa.giftcards?.activa && <button type="button" onClick={() => navigate(`/${slug}/regalar`)}>Giftcards</button>}
@@ -357,7 +362,7 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
           </div>
           <div className="ln-nav-acc">
             <button type="button" className="ln-link" onClick={() => navigate(`/${slug}/login`)}>Iniciar sesión</button>
-            <button type="button" className="ln-btn" onClick={reservar}>Reservar hora</button>
+            <button type="button" className="ln-btn" onClick={reservar}>{textos.reservarNav || "Reservar hora"}</button>
           </div>
         </div>
       </nav>
@@ -370,13 +375,14 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
             {(rubro || ciudad) && <div className="ln-eyebrow">{[rubro, ciudad].filter(Boolean).join(" · ")}</div>}
             <h1 className="ln-h1">{empresa.nombre}</h1>
             <p className="ln-lead">
-              {empresa.mensajeBienvenida ||
+              {textos.lead ||
+                empresa.mensajeBienvenida ||
                 empresa.descripcion ||
                 `Reserva tu hora online en ${empresa.nombre}${ciudad ? `, ${ciudad}` : ""}: elige servicio, profesional y horario en menos de un minuto, sin llamadas ni esperas.`}
             </p>
             <div className="ln-cta">
-              <button type="button" className="ln-btn ln-btn-lg" onClick={reservar}>Reservar mi hora</button>
-              <button type="button" className="ln-btn-sec ln-btn-lg" onClick={() => irA("servicios")}>Ver servicios</button>
+              <button type="button" className="ln-btn ln-btn-lg" onClick={reservar}>{txtReservarMio}</button>
+              <button type="button" className="ln-btn-sec ln-btn-lg" onClick={() => irA("servicios")}>{textos.verServicios || "Ver servicios"}</button>
             </div>
             {planes.length > 0 && (
               <button type="button" className="ln-plan-pill" onClick={() => irA("planes")}>
@@ -393,8 +399,8 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
             )}
             <div className="ln-datos">
               <div><b>24/7</b><span>reserva online</span></div>
-              {desde > 0 && <div><b>Desde {clp(desde)}</b><span>{servicios.length} servicios</span></div>}
-              {empresa.horarios && <div><b>Horario</b><span>{empresa.horarios}</span></div>}
+              {desde > 0 && <div><b>Desde {clp(desde)}</b><span>{servicios.length} {textos.unidad || "servicios"}</span></div>}
+              {horarios && <div><b>Horario</b><span>{horarios}</span></div>}
             </div>
           </div>
           {destacados.length > 0 && (
@@ -405,7 +411,7 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
                 </div>
               )}
               <div className="ln-destacados-tit">
-                <span className="ln-eyebrow">Servicios destacados</span>
+                <span className="ln-eyebrow">{textos.tituloDestacados || "Servicios destacados"}</span>
                 <span className="ln-mut ln-small">{servicios.length} en total</span>
               </div>
               {destacados.map((s) => {
@@ -436,10 +442,14 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
           <div className="ln-tit">
             <div>
               <div className="ln-eyebrow">Precios claros, sin sorpresas</div>
-              <h2 className="ln-h2">Servicios y precios</h2>
+              <h2 className="ln-h2">{textos.tituloServicios || "Servicios y precios"}</h2>
               <p className="ln-mut ln-serv-intro">
-                {rubro || "Servicios"}
-                {ciudad ? ` en ${ciudad}` : ""}: revisa el precio y la duración de cada servicio y reserva tu hora online.
+                {textos.introServicios || (
+                  <>
+                    {rubro || "Servicios"}
+                    {ciudad ? ` en ${ciudad}` : ""}: revisa el precio y la duración de cada servicio y reserva tu hora online.
+                  </>
+                )}
               </p>
             </div>
             <button type="button" className="ln-btn-sec" onClick={reservar}>Reservar</button>
@@ -490,6 +500,8 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
           )}
         </div>
       </section>
+
+      {textos.extra}
 
       {/* ───── PLANES DE SUSCRIPCIÓN ───── */}
       {planes.length > 0 && (
@@ -662,15 +674,15 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
           <div className="ln-tit ln-tit-centro">
             <div>
               <div className="ln-eyebrow">Reserva online</div>
-              <h2 className="ln-h2">Agenda tu hora en 3 pasos</h2>
+              <h2 className="ln-h2">{textos.tituloPasos || "Agenda tu hora en 3 pasos"}</h2>
             </div>
           </div>
           <div className="ln-pasos">
-            {[
+            {(textos.pasos || [
               ["Elige tu servicio", "Ves el precio y cuánto dura antes de reservar."],
               ["Escoge día y hora", "Solo te mostramos las horas que de verdad están libres."],
               ["Listo", "Te llega la confirmación al correo, sin llamadas."],
-            ].map(([t, d], i) => (
+            ]).map(([t, d], i) => (
               <div key={t} className="ln-paso">
                 <b>{i + 1}</b>
                 <h3>{t}</h3>
@@ -712,12 +724,12 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
                   <b>{empresa.direccion}{ciudad && !empresa.direccion.toLowerCase().includes(ciudad.toLowerCase()) ? `, ${ciudad}` : ""}</b>
                 </li>
               )}
-              {empresa.horarios && <li><span>Horario</span><b>{empresa.horarios}</b></li>}
+              {horarios && <li><span>Horario</span><b>{horarios}</b></li>}
               {empresa.telefono && <li><span>Teléfono</span><b><a href={`tel:${empresa.telefono}`}>{empresa.telefono}</a></b></li>}
               {empresa.correo && <li><span>Correo</span><b><a href={`mailto:${empresa.correo}`}>{empresa.correo}</a></b></li>}
             </ul>
             <div className="ln-contacto">
-              <button type="button" className="ln-btn" onClick={reservar}>Reservar mi hora</button>
+              <button type="button" className="ln-btn" onClick={reservar}>{txtReservarMio}</button>
               {whatsapp && (
                 <a className="ln-btn-sec" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
               )}
@@ -766,7 +778,7 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
         </div>
       </footer>
 
-      <button type="button" className="ln-btn ln-fija" onClick={reservar}>Reservar mi hora</button>
+      <button type="button" className="ln-btn ln-fija" onClick={reservar}>{txtReservarMio}</button>
 
       {/* ───── Detalle completo de un plan de suscripción ───── */}
       {planDetalle && (

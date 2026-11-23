@@ -1093,6 +1093,7 @@ const ConfiguracionEmpresa = () => {
       anticipacionMinima: empresa.anticipacionMinima ?? 30,
       anticipacionMaxima: empresa.anticipacionMaxima ?? 15,
       envioNotificacionReserva: empresa.envioNotificacionReserva ?? false,
+      notificacionReservaCorreo: empresa.notificacionReservaCorreo ?? true,
       politicaCancelacion: {
         permiteCancelacion:
           empresa.politicaCancelacion?.permiteCancelacion ?? true,
@@ -2275,12 +2276,28 @@ const ConfiguracionEmpresa = () => {
                       icon={<Bell size={18} />}
                       title="Notificaciones y comunicación"
                     />
+                    {/* Restaurantes y canchas avisan al local con su propio
+                        WhatsApp (en sus ajustes); acá solo eligen el correo */}
+                    {!["restaurante", "cancha"].includes(empresa?.rubro) && (
+                      <Toggle
+                        label="Avisar al profesional de reservas nuevas y cancelaciones"
+                        hint="Le llega un WhatsApp cada vez que se agenda o se cancela una hora"
+                        checked={form.envioNotificacionReserva}
+                        onChange={(v) => set("envioNotificacionReserva", v)}
+                      />
+                    )}
+                    {(["restaurante", "cancha"].includes(empresa?.rubro) || form.envioNotificacionReserva) && (
                     <Toggle
-                      label="Notificar al profesional por nueva reserva"
-                      hint="Envía un email al profesional cada vez que se agenda una hora"
-                      checked={form.envioNotificacionReserva}
-                      onChange={(v) => set("envioNotificacionReserva", v)}
+                      label="Enviar también el aviso por correo"
+                      hint={
+                        ["restaurante", "cancha"].includes(empresa?.rubro)
+                          ? "Además del WhatsApp, llega un correo al local por cada reserva nueva. Apágalo si no quieres el aviso repetido."
+                          : "Además del WhatsApp, llega un correo por cada reserva nueva o cancelada. Apágalo si no quieres el aviso repetido."
+                      }
+                      checked={form.notificacionReservaCorreo}
+                      onChange={(v) => set("notificacionReservaCorreo", v)}
                     />
+                    )}
                     <hr className="my-4" />
                     <SectionTitle
                       icon={<Repeat size={18} />}

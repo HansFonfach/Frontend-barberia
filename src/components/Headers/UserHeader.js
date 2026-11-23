@@ -1,6 +1,7 @@
 import { useEmpresa } from "context/EmpresaContext";
 import { Container, Row, Col } from "reactstrap";
 import EncabezadoReservasMesa from "components/reservasMesa/EncabezadoReservasMesa";
+import EncabezadoCancha from "components/canchas/EncabezadoCancha";
 
 const UserHeader = () => {
   const { empresa, loading } = useEmpresa();
@@ -10,6 +11,10 @@ const UserHeader = () => {
   // Bares/restaurantes: encabezado propio (sin la foto ni el texto de barbería)
   if (empresa.rubro === "restaurante") {
     return <EncabezadoReservasMesa titulo={empresa.nombre} subtitulo="Panel de administración" />;
+  }
+  // Recintos deportivos: encabezado de cancha
+  if (empresa.rubro === "cancha") {
+    return <EncabezadoCancha titulo={empresa.nombre} subtitulo="Panel de administración" />;
   }
 
   // 🔥 Imagen dinámica según el rubro real de la empresa.

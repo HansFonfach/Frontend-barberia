@@ -201,6 +201,7 @@ const RegistrarNegocio = () => {
                         <option value="salon_belleza">Salón de belleza</option>
                         <option value="spa">Spa</option>
                         <option value="restaurante">Bar / Restaurante</option>
+                        <option value="cancha">Cancha de fútbol</option>
                         <option value="centro_estetica">
                           Centro de estética
                         </option>

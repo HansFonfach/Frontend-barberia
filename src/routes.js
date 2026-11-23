@@ -74,6 +74,11 @@ import NuevaReservaMesa from "views/admin/pages/reservasMesa/NuevaReservaMesa";
 import AgendaReservasMesa from "views/admin/pages/reservasMesa/AgendaReservasMesa";
 import ClientesReservasMesa from "views/admin/pages/reservasMesa/ClientesReservasMesa";
 import PromocionesReservasMesa from "views/admin/pages/reservasMesa/PromocionesReservasMesa";
+import InicioCancha from "views/admin/pages/canchas/InicioCancha";
+import ResumenCancha from "views/admin/pages/canchas/ResumenCancha";
+import AgendaCancha from "views/admin/pages/canchas/AgendaCancha";
+import ReservasCancha from "views/admin/pages/canchas/ReservasCancha";
+import ConfiguracionCancha from "views/admin/pages/canchas/ConfiguracionCancha";
 
 // Set de íconos del sidebar admin (mismo lenguaje visual en todos los
 // ítems — antes se mezclaban Nucleo Icons y Font Awesome con trazos
@@ -95,6 +100,7 @@ import {
   Clock,
   Package,
   Building2,
+  Trophy,
 } from "lucide-react";
 
 const ICONO_COLOR = {
@@ -364,6 +370,60 @@ export const barberoRoutes = [
     invisible: true,
     soloRubros: ["restaurante"],
   },
+  {
+    // Recintos deportivos: el dueño ve el resumen del mes; el encargado, la agenda
+    path: "/dashboard",
+    component: <InicioCancha />,
+    layout: "/admin",
+    invisible: true,
+    soloRubros: ["cancha"],
+  },
+
+  /* ── Canchas (módulo canchas) ── */
+  {
+    path: "/cancha-menu",
+    name: "Cancha",
+    icon: iconoSidebar(Trophy, "success"),
+    layout: "/admin",
+    section: "reservas",
+    requiereModulo: "canchas",
+    children: [
+      {
+        path: "/cancha-resumen",
+        name: "Resumen del mes",
+        icon: "fas fa-chart-line text-success",
+        component: <ResumenCancha />,
+        layout: "/admin",
+        soloAdmin: true,
+        requiereModulo: "canchas",
+      },
+      {
+        path: "/cancha-agenda",
+        name: "Agenda",
+        icon: "fas fa-calendar-alt text-info",
+        component: <AgendaCancha />,
+        layout: "/admin",
+        requiereModulo: "canchas",
+      },
+      {
+        path: "/cancha-reservas",
+        name: "Reservas",
+        icon: "fas fa-futbol text-warning",
+        component: <ReservasCancha />,
+        layout: "/admin",
+        requiereModulo: "canchas",
+      },
+      {
+        path: "/cancha-configuracion",
+        name: "Ajustes de la cancha",
+        icon: "fas fa-sliders-h text-primary",
+        component: <ConfiguracionCancha />,
+        layout: "/admin",
+        soloAdmin: true,
+        requiereModulo: "canchas",
+      },
+    ],
+  },
 
   /* ── Reservas de mesa (módulo reservasMesas) ──
      Operación diaria separada de los ajustes, cada cosa en su pantalla */
@@ -603,7 +663,7 @@ export const barberoRoutes = [
     section: "gestion",
     soloAdmin: true,
     todosLosRubros: true, // un restaurante también crea las cuentas de su equipo
-    nombrePorRubro: { restaurante: "Equipo" },
+    nombrePorRubro: { restaurante: "Equipo", cancha: "Equipo" },
     excludeSlugs: ["team-hans"],
   },
   {

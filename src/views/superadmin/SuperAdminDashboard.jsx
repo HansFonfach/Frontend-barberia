@@ -76,6 +76,7 @@ const ETIQUETA_RUBRO = {
   masajes: "Masajes",
   gimnasio: "Gimnasio",
   restaurante: "Restaurante",
+  cancha: "Cancha",
   tatuajes: "Tatuajes",
   dental: "Dental",
   nutricion: "Nutrición",
