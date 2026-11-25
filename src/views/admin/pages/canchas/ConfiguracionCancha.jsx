@@ -5,6 +5,7 @@ import Swal from "sweetalert2";
 import { Copy, ExternalLink, Plus, Trash2 } from "lucide-react";
 import EncabezadoCancha from "components/canchas/EncabezadoCancha";
 import MiniCancha from "components/canchas/MiniCancha";
+import InputTelefono from "components/InputTelefono";
 import { getConfiguracionCancha, putConfiguracionCancha } from "api/canchas";
 import { DIAS_LARGOS, clp, fechaLarga, horaFin, hoyChile, mensajeError } from "utils/canchas";
 
@@ -331,7 +332,7 @@ const ConfiguracionCancha = () => {
               ))}
               {(c.telefonosAviso || []).length < 5 && (
                 <div className="d-flex mt-2" style={{ gap: 8 }}>
-                  <input className="cx-input" type="tel" placeholder="+56 9 ..." maxLength={20} value={tel} onChange={(e) => setTel(e.target.value)} />
+                  <InputTelefono variante="cx" name="telefonoAviso" style={{ flex: 1 }} contador={false} value={tel} onChange={(e) => setTel(e.target.value)} />
                   <button
                     type="button"
                     className="cx-btn cx-btn-sec"

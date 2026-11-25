@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Card, CardBody, Button, Spinner, Input, FormGroup } from "reactstrap";
+import InputTelefono from "components/InputTelefono";
+import { Card, CardBody, Button, Spinner, Input } from "reactstrap";
 import { Dumbbell, User, Calendar, Gift } from "lucide-react";
-import { FaPhone } from "react-icons/fa";
 import { useRutValidator } from "hooks/useRutValidador";
 import { getUsuarioByRutPublico } from "api/usuarios";
 
@@ -165,41 +165,11 @@ const ResumenPruebaGratisInvitado = ({
                 onChange={(e) => setDatos({ ...datos, apellido: e.target.value })}
               />
 
-              <FormGroup className="mb-2">
-                <div
-                  className="d-flex align-items-center rounded"
-                  style={{ border: "1px solid #cad1d7", backgroundColor: "#fff" }}
-                >
-                  <div
-                    className="d-flex align-items-center px-3 py-2"
-                    style={{
-                      backgroundColor: "#f7fafc",
-                      borderRight: "1px solid #cad1d7",
-                    }}
-                  >
-                    <FaPhone size={13} className="me-2 text-success" />
-                  </div>
-                  <input
-                    placeholder="Teléfono"
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="off"
-                    value={datos.telefono}
-                    onChange={(e) => {
-                      const value = e.target.value.replace(/\D/g, "").slice(0, 9);
-                      setDatos({ ...datos, telefono: value });
-                    }}
-                    className="form-control"
-                    style={{
-                      border: "none",
-                      boxShadow: "none",
-                      backgroundColor: "transparent",
-                      padding: "0.65rem 0.75rem",
-                      fontSize: "0.875rem",
-                    }}
-                  />
-                </div>
-              </FormGroup>
+              <InputTelefono
+                className="mb-2"
+                value={datos.telefono}
+                onChange={(e) => setDatos({ ...datos, telefono: e.target.value })}
+              />
 
               <Input
                 className="mb-2"

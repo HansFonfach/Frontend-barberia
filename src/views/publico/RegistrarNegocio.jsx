@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { celularCompleto } from "utils/telefono";
+import InputTelefono from "components/InputTelefono";
 import {
   Container,
   Row,
@@ -23,9 +25,14 @@ const RegistrarNegocio = () => {
   const [form, setForm] = useState({
     nombre: "",
     rubro: "",
+    nombreContacto: "",
+    atiende: true,
+    ciudad: "",
     telefono: "",
     correo: "",
   });
+  // Restaurantes y canchas: el dueño solo administra (no atiende como profesional)
+  const preguntaAtiende = form.rubro && !["restaurante", "cancha"].includes(form.rubro);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -44,6 +51,14 @@ const RegistrarNegocio = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!form.rubro) {
+      setError("Elige el tipo de negocio.");
+      return;
+    }
+    if (!celularCompleto(form.telefono)) {
+      setError("Escribe los 8 números del celular (después del +56 9).");
+      return;
+    }
     setLoading(true);
     setError("");
     try {
@@ -193,9 +208,12 @@ const RegistrarNegocio = () => {
                         name="rubro"
                         value={form.rubro}
                         onChange={handleChange}
+                        required
                         style={{ borderRadius: "10px" }}
                       >
-                        <option value="0">Seleccione el tipo</option>
+                        <option value="" disabled>
+                          Elige el tipo de negocio
+                        </option>
                         <option value="barberia">Barbería</option>
                         <option value="peluqueria">Peluquería</option>
                         <option value="salon_belleza">Salón de belleza</option>
@@ -210,16 +228,75 @@ const RegistrarNegocio = () => {
                     </FormGroup>
 
                     <FormGroup>
+                      <label className="font-weight-bold">Tu nombre</label>
+                      <Input
+                        name="nombreContacto"
+                        placeholder="Ej: Juan Pérez"
+                        value={form.nombreContacto}
+                        onChange={handleChange}
+                        required
+                        maxLength={80}
+                        autoComplete="name"
+                        style={{ borderRadius: "10px" }}
+                      />
+                    </FormGroup>
+
+                    {preguntaAtiende && (
+                      <FormGroup>
+                        <label className="font-weight-bold mb-1">
+                          ¿Tú también atiendes clientes?
+                        </label>
+                        <small className="text-muted d-block mb-2">
+                          Si atiendes, apareces como profesional en tu página y te pueden reservar. Si no, solo administras y agregas a tu equipo después.
+                        </small>
+                        <div className="d-flex" style={{ gap: 8 }}>
+                          {[
+                            [true, "Sí, atiendo"],
+                            [false, "No, solo administro"],
+                          ].map(([valor, texto]) => (
+                            <button
+                              key={texto}
+                              type="button"
+                              onClick={() => setForm({ ...form, atiende: valor })}
+                              className="btn flex-fill m-0"
+                              style={{
+                                borderRadius: "10px",
+                                border: `1.5px solid ${form.atiende === valor ? "#4361ee" : "#dee2e6"}`,
+                                background: form.atiende === valor ? "#eef1ff" : "#fff",
+                                color: form.atiende === valor ? "#4361ee" : "#525f7f",
+                                fontWeight: 600,
+                                boxShadow: "none",
+                              }}
+                            >
+                              {texto}
+                            </button>
+                          ))}
+                        </div>
+                      </FormGroup>
+                    )}
+
+                    <FormGroup>
+                      <label className="font-weight-bold">Ciudad</label>
+                      <Input
+                        name="ciudad"
+                        placeholder="Ej: Ovalle"
+                        value={form.ciudad}
+                        onChange={handleChange}
+                        required
+                        maxLength={60}
+                        style={{ borderRadius: "10px" }}
+                      />
+                    </FormGroup>
+
+                    <FormGroup>
                       <label className="font-weight-bold">
                         Teléfono (WhatsApp)
                       </label>
-                      <Input
+                      <InputTelefono
                         name="telefono"
-                        placeholder="9 1234 5678"
                         value={form.telefono}
                         onChange={handleChange}
                         required
-                        style={{ borderRadius: "10px" }}
                       />
                     </FormGroup>
 

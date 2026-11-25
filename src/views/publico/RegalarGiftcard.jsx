@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import InputTelefono from "components/InputTelefono";
 import { Link, useParams } from "react-router-dom";
 import { Button, Col, Container, FormGroup, Input, Label, Row, Spinner } from "reactstrap";
 import { useEmpresa } from "context/EmpresaContext";
@@ -353,7 +354,7 @@ const RegalarGiftcard = () => {
                   <Col sm="6">
                     <FormGroup className="mb-0">
                       <Label for="gc-telefono">Teléfono (opcional)</Label>
-                      <Input id="gc-telefono" value={form.compradorTelefono} onChange={cambiar("compradorTelefono")} maxLength={30} />
+                      <InputTelefono id="gc-telefono" name="compradorTelefono" value={form.compradorTelefono} onChange={cambiar("compradorTelefono")} />
                     </FormGroup>
                   </Col>
                 </Row>

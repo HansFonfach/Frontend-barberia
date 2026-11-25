@@ -86,6 +86,10 @@ export const useUsuarios = (rolFiltro) => {
     if (usuarioEdit.esAdmin !== undefined) {
       formData.append("esAdmin", !!usuarioEdit.esAdmin);
     }
+    // Atiende clientes / solo administra: solo si se tocó el checkbox
+    if (usuarioEdit.atiendeClientes !== undefined) {
+      formData.append("atiendeClientes", !!usuarioEdit.atiendeClientes);
+    }
 
     if (fotoFile) {
       formData.append("fotoPerfil", fotoFile);

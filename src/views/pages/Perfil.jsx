@@ -11,6 +11,8 @@ import {
   Col,
   Badge,
 } from "reactstrap";
+import { celularCompleto } from "utils/telefono";
+import InputTelefono from "components/InputTelefono";
 import UserHeader from "components/Headers/UserHeader.js";
 import { useAuth } from "context/AuthContext";
 import { useEffect, useState, useRef } from "react";
@@ -84,6 +86,10 @@ const Perfil = () => {
   };
 
   const handleSubmit = async () => {
+    if (formData.telefono && !celularCompleto(formData.telefono)) {
+      Swal.fire("Celular incompleto", "Escribe los 8 números de tu celular (después del +56 9).", "warning");
+      return;
+    }
     setGuardando(true);
     try {
       await actualizarPerfil(formData);
@@ -238,8 +244,7 @@ const Perfil = () => {
                           <label className="form-control-label">
                             Teléfono
                           </label>
-                          <Input
-                            type="text"
+                          <InputTelefono
                             name="telefono"
                             value={formData.telefono}
                             onChange={handleChange}

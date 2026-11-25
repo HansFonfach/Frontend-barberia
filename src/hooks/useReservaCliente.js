@@ -1,6 +1,7 @@
 // src/hooks/useReservaCliente.js
 import { useState, useContext, useEffect, useCallback } from "react";
 import Swal from "sweetalert2";
+import { formatearCelular } from "utils/telefono";
 
 // Contextos
 import { useAuth } from "context/AuthContext";
@@ -399,7 +400,7 @@ export const useReservaCliente = () => {
   <div style="background:#fff3cd; border-radius:8px; padding:12px 16px; margin-top:12px; display:flex; align-items:center; gap:10px; text-align:left">
     <span style="font-size:1.2rem">📱</span>
     <span style="font-size:0.85rem; color:#856404">
-      Envía el comprobante al <b>+569 ${respuesta.datosPago.telefonoEmpresa || ""}</b>
+      Envía el comprobante al <b>${formatearCelular(respuesta.datosPago.telefonoEmpresa || "")}</b>
     </span>
   </div>
 `,

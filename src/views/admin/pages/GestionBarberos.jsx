@@ -140,6 +140,13 @@ const GestionBarberos = () => {
       type: "checkbox",
       help: "Además de atender, va a poder ver y gestionar las reservas y estadísticas de todo el equipo.",
     },
+    {
+      name: "atiendeClientes",
+      label: "Atiende clientes (aparece en la página y se le puede reservar)",
+      type: "checkbox",
+      porDefecto: true,
+      help: "Desmárcalo para alguien que solo administra, como el dueño que no atiende.",
+    },
   ];
 
   const agregarEspecialidad = () => {
@@ -276,6 +283,7 @@ const GestionBarberos = () => {
                                 {activo ? "Activo" : "Inactivo"}
                               </Badge>
                               {b.esAdmin && <Badge color="info">Admin</Badge>}
+                              {b.atiendeClientes === false && <Badge color="secondary">Solo administra</Badge>}
                             </div>
                             <Row>
                               <Col xs="6" className="pr-1">

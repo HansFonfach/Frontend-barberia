@@ -11,6 +11,8 @@
 */
 // reactstrap components
 import { useAuth } from "context/AuthContext";
+import { celularCompleto } from "utils/telefono";
+import InputTelefono from "components/InputTelefono";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useRutValidator } from "../../hooks/useRutValidador";
@@ -30,7 +32,6 @@ import {
   CardHeader,
 } from "reactstrap";
 import Swal from "sweetalert2";
-import { FaPhone } from "react-icons/fa";
 import logo from "assets/img/brand/lasanta.png";
 import { useEmpresa } from "context/EmpresaContext";
 
@@ -76,6 +77,15 @@ const Register = () => {
         icon: "error",
         title: "RUT inválido",
         text: "Por favor ingresa un RUT o pasaporte válido.",
+      });
+      return;
+    }
+
+    if (!celularCompleto(form.telefono)) {
+      Swal.fire({
+        icon: "error",
+        title: "Celular incompleto",
+        text: "Escribe los 8 números de tu celular (después del +56 9).",
       });
       return;
     }
@@ -263,32 +273,13 @@ const Register = () => {
                   />
                 </InputGroup>
               </FormGroup>
-              <InputGroup className="input-group-alternative mb-3">
-                <InputGroupAddon addonType="prepend">
-                  <InputGroupText>
-                    <FaPhone />
-                  </InputGroupText>
-                </InputGroupAddon>
-
-                <InputGroupAddon addonType="prepend">
-                  <InputGroupText>+569</InputGroupText>
-                </InputGroupAddon>
-
-                <Input
-                  placeholder="Telefono"
-                  type="number"
-                  name="telefono"
+              <div className="mb-3">
+                <InputTelefono
                   value={form.telefono}
-                  onChange={(e) => {
-                    let value = e.target.value.replace(/\D/g, "");
-                    if (value.length > 8) value = value.slice(0, 8);
-                    setForm({ ...form, telefono: value });
-                  }}
-                  minLength={8}
-                  maxLength={8}
+                  onChange={(e) => setForm({ ...form, telefono: e.target.value })}
                   required
                 />
-              </InputGroup>
+              </div>
 
               <FormGroup>
                 <InputGroup className="input-group-alternative mb-3">

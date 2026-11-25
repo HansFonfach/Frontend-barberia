@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import InputTelefono from "components/InputTelefono";
 import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 import {
   Container,
@@ -281,16 +282,9 @@ const ContratarPlanInvitado = () => {
                   <Col md="6">
                     <FormGroup>
                       <Label className="small font-weight-bold">Teléfono</Label>
-                      <Input
-                        placeholder="9XXXXXXXX"
-                        inputMode="numeric"
+                      <InputTelefono
                         value={datos.telefono}
-                        onChange={(e) =>
-                          setDatos({
-                            ...datos,
-                            telefono: e.target.value.replace(/\D/g, "").slice(0, 9),
-                          })
-                        }
+                        onChange={(e) => setDatos({ ...datos, telefono: e.target.value })}
                       />
                     </FormGroup>
                   </Col>

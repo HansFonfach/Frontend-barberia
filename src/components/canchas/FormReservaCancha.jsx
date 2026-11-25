@@ -3,6 +3,7 @@ import { Modal, Spinner } from "reactstrap";
 import Swal from "sweetalert2";
 import { X } from "lucide-react";
 import MiniCancha from "components/canchas/MiniCancha";
+import InputTelefono from "components/InputTelefono";
 import "components/canchas/canchas.css";
 import { postReservaCancha } from "api/canchas";
 import { capitalizar, clp, fechaLarga, horaFin, mensajeError } from "utils/canchas";
@@ -130,7 +131,7 @@ const FormReservaCancha = ({ abierto, hueco, precios, permiteMedia = true, onCer
             </label>
             <label className="cx-field">
               <span className="cx-label">Teléfono</span>
-              <input className="cx-input" type="tel" value={f.telefono || ""} maxLength={20} onChange={set("telefono")} placeholder="+56 9..." />
+              <InputTelefono variante="cx" name="telefono" value={f.telefono || ""} onChange={set("telefono")} />
             </label>
             <label className="cx-field">
               <span className="cx-label">

@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Spinner } from "reactstrap";
 import { BellRing, CalendarPlus, Check, ChevronLeft, ChevronRight, Clock, MapPin, MessageCircle, ShieldCheck, Users } from "lucide-react";
 import MiniCancha from "components/canchas/MiniCancha";
+import InputTelefono from "components/InputTelefono";
 import AvisoLiberacion from "components/canchas/AvisoLiberacion";
 import "components/canchas/canchas.css";
 import { useEmpresa } from "context/EmpresaContext";
@@ -535,7 +536,7 @@ const ReservarCancha = () => {
                   </div>
                   <label className="cx-field">
                     <span className="cx-label">WhatsApp</span>
-                    <input className="cx-input" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} placeholder="+56 9 1234 5678" {...campo("telefono")} />
+                    <InputTelefono variante="cx" name="telefono" color={theme.primary} {...campo("telefono")} />
                   </label>
                   <label className="cx-field">
                     <span className="cx-label">Correo</span>

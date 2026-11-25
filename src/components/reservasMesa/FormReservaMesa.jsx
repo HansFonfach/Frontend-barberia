@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import InputTelefono from "components/InputTelefono";
 import {
   Button,
   Card,
@@ -250,13 +251,7 @@ const FormReservaMesa = ({ isOpen, toggle, reserva = null, fechaInicial, onGuard
           <Col md="6">
             <FormGroup>
               <Label>Teléfono</Label>
-              <Input
-                type="tel"
-                value={form.telefono}
-                maxLength={25}
-                placeholder="+56 9 ..."
-                onChange={(e) => set("telefono", e.target.value)}
-              />
+              <InputTelefono value={form.telefono} onChange={(e) => set("telefono", e.target.value)} />
             </FormGroup>
           </Col>
           <Col md="6">

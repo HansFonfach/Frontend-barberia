@@ -1,4 +1,6 @@
 import React, { useState, useMemo, useEffect, useContext } from "react";
+import { celularCompleto } from "utils/telefono";
+import InputTelefono from "components/InputTelefono";
 import {
   Container,
   Card,
@@ -12,7 +14,6 @@ import {
   Col,
 } from "reactstrap";
 import { Info } from "lucide-react";
-import { FaPhone } from "react-icons/fa";
 import { Link, useParams } from "react-router-dom";
 
 import StepIndicator from "components/reserva/StepIndicator";
@@ -196,7 +197,7 @@ const ReservarHoraInvitado = () => {
     invitado.apellido &&
     rutInvitado &&
     !rutError &&
-    invitado.telefono?.length === 8 &&
+    celularCompleto(invitado.telefono) &&
     invitado.email;
 
   const servicioSeleccionado = useMemo(() => {
@@ -560,81 +561,13 @@ const ReservarHoraInvitado = () => {
                 }
               />
 
-              <div className="mb-2">
-                <div
-                  className="d-flex align-items-center rounded input-group-alternative"
-                  style={{
-                    border: "1px solid #cad1d7",
-                    backgroundColor: "#fff",
-                  }}
-                >
-                  <div
-                    className="d-flex align-items-center px-3 py-2"
-                    style={{
-                      backgroundColor: "#f7fafc",
-                      borderRight: "1px solid #cad1d7",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    <FaPhone
-                      size={13}
-                      className="me-2"
-                      style={{ color: theme.primary }}
-                    />
-                    <span
-                      className="fw-bold text-dark"
-                      style={{ fontSize: "0.85rem", color: theme.textMuted }}
-                    >
-                      +569
-                    </span>
-                  </div>
-
-                  <input
-                    placeholder="Teléfono"
-                    type="text"
-                    name="telefono_random"
-                    autoComplete="new-password"
-                    inputMode="numeric"
-                    value={invitado.telefono}
-                    onChange={(e) => {
-                      let value = e.target.value.replace(/\D/g, "");
-                      if (value.length > 8) value = value.slice(0, 8);
-                      setInvitado({ ...invitado, telefono: value });
-                    }}
-                    className="form-control"
-                    style={{
-                      border: "none",
-                      boxShadow: "none",
-                      backgroundColor: "transparent",
-                      padding: "0.65rem 0.75rem",
-                      fontSize: "0.875rem",
-                    }}
-                  />
-
-                  {invitado.telefono && (
-                    <div className="px-2">
-                      {invitado.telefono.length === 8 ? (
-                        <span
-                          className="fw-bold"
-                          style={{ color: theme.primary }}
-                        >
-                          ✓
-                        </span>
-                      ) : (
-                        <span className="text-muted small">
-                          {invitado.telefono.length}/8
-                        </span>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                {invitado.telefono && invitado.telefono.length !== 8 && (
-                  <small className="text-danger ms-1">
-                    El teléfono debe tener 8 dígitos
-                  </small>
-                )}
-              </div>
+              <InputTelefono
+                className="mb-2"
+                name="telefono_random"
+                value={invitado.telefono}
+                onChange={(e) => setInvitado({ ...invitado, telefono: e.target.value })}
+                color={theme.primary}
+              />
 
               <Input
                 className="mb-3"

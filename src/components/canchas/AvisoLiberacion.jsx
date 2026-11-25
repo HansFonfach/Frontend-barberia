@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Spinner } from "reactstrap";
+import InputTelefono from "components/InputTelefono";
 import { BellRing, Check, X } from "lucide-react";
 import { postListaEsperaCancha } from "api/canchas";
 import { fechaLarga, emailValido, mensajeError } from "utils/canchas";
@@ -81,7 +82,7 @@ const AvisoLiberacion = ({ slug, fecha, hora, tipoInicial = "cualquiera", permit
             </label>
             <label className="cx-field">
               <span className="cx-label">WhatsApp</span>
-              <input className="cx-input" type="tel" maxLength={20} autoComplete="tel" placeholder="+56 9..." {...campo("telefono")} />
+              <InputTelefono variante="cx" name="telefono" {...campo("telefono")} />
             </label>
           </div>
           <label className="cx-field">

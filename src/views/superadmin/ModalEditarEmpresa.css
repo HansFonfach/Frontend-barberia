@@ -1,0 +1,105 @@
+/* Modal "Editar negocio" del panel super-admin (se abre en un portal, fuera de .sa) */
+.sae .modal-content{border:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(15,23,42,.45);font-family:Inter,"Open Sans",system-ui,-apple-system,sans-serif;color:#0f172a;font-size:14px}
+.sae .modal-lg{max-width:780px}
+.sae-cargando{display:flex;align-items:center;justify-content:center;gap:12px;padding:60px;color:#64748b}
+
+.sae-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px 14px;background:#0f172a;color:#fff}
+.sae-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#8ea2ff}
+.sae-cab h3{margin:4px 0 2px;font-size:20px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.sae-cab a{color:#cbd5e1;font-size:12.5px;display:inline-flex;align-items:center;gap:4px}
+.sae-cab a:hover{color:#fff}
+.sae-cerrar{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#e2e8f0;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
+.sae-cerrar:hover{background:rgba(255,255,255,.16)}
+
+.sae-tabs{display:flex;gap:4px;padding:0 20px;background:#0f172a}
+.sae-tabs button{border:0;background:transparent;color:#94a3b8;font-weight:600;font-size:13px;padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer}
+.sae-tabs button:hover{color:#e2e8f0}
+.sae-tabs button.on{background:#fff;color:#0f172a}
+
+.sae-cuerpo{padding:22px 24px;max-height:min(64vh,620px);overflow-y:auto}
+.sae-etiqueta{display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:6px}
+.sae-ayuda{display:block;font-size:11.5px;color:#64748b;margin-top:5px;line-height:1.4}
+.sae-mb{margin:8px 0 18px}
+.sae-mt{margin-top:20px}
+
+.sae-aviso{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(135deg,#eef2ff,#f5f0ff);border:1px solid #dfe3ff;border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.sae-aviso div{display:flex;flex-direction:column}
+.sae-aviso b{font-size:14px}
+.sae-aviso span{font-size:12.5px;color:#475569}
+
+.sae-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f1f5f9;border-radius:12px;padding:4px}
+.sae-seg button{border:0;background:transparent;border-radius:9px;padding:9px 6px;font-weight:600;font-size:13px;color:#475569;cursor:pointer}
+.sae-seg button:hover{color:#0f172a}
+.sae-seg button.on{background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.sae-seg button.on.sae-seg-trial{color:#3346d3}
+.sae-seg button.on.sae-seg-activo{color:#047857}
+.sae-seg button.on.sae-seg-suspendido{color:#b45309}
+.sae-seg button.on.sae-seg-cancelado{color:#b91c1c}
+
+.sae-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.sae-campo{display:block;margin:0;min-width:0}
+.sae-ancho{grid-column:1/-1}
+.sae-input{width:100%;border:1px solid #dfe3ec;border-radius:10px;padding:9px 12px;font-size:14px;color:#0f172a;background:#fff;outline:0;transition:border-color .15s,box-shadow .15s;font-family:inherit}
+select.sae-input{height:40px}
+input.sae-input{height:40px}
+.sae-input:focus{border-color:#4361ee;box-shadow:0 0 0 3px rgba(67,97,238,.14)}
+.sae-input-alerta{border-color:#f59e0b;background:#fffbeb}
+.sae-pesos{position:relative}
+.sae-pesos span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#64748b;font-weight:600}
+.sae-pesos .sae-input{padding-left:24px;font-variant-numeric:tabular-nums}
+
+.sae-nota{margin-top:16px;background:#ecfdf5;border:1px solid #bbf7d0;color:#065f46;border-radius:12px;padding:11px 14px;font-size:12.5px;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
+.sae-nota-ambar{background:#fffbeb;border-color:#fde68a;color:#92400e}
+
+.sae-dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.sae-bloque{border:1px solid #e6e9f2;border-radius:14px;padding:14px 16px;margin-top:4px;min-width:0}
+.sae-lista{list-style:none;margin:0;padding:0;max-height:180px;overflow-y:auto}
+.sae-lista li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
+.sae-lista li:last-child{border-bottom:0}
+.sae-lista li span{color:#475569;white-space:nowrap}
+.sae-lista li b{font-variant-numeric:tabular-nums}
+.sae-lista li em{margin-left:auto;font-style:normal;font-size:11.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.sae-lista li em.rojo{color:#b91c1c;font-weight:600}
+.sae-admins li{flex-wrap:wrap;gap:4px 12px}
+.sae-vacio{margin:4px 0 0;color:#94a3b8;font-size:13px}
+
+.sae-resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 14px}
+.sae-resumen div{background:#f8fafc;border:1px solid #eef1f6;border-radius:12px;padding:10px 12px}
+.sae-resumen span{display:block;font-size:11px;color:#64748b}
+.sae-resumen b{font-size:15px}
+
+.sae-switches{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sae-switch{display:flex;align-items:center;gap:12px;border:1px solid #e6e9f2;border-radius:12px;padding:11px 14px;margin:0;cursor:pointer;transition:border-color .15s,background .15s}
+.sae-switch:hover{border-color:#cdd3e1}
+.sae-switch.on{border-color:#c7d0fb;background:#f7f8ff}
+.sae-switch input{position:absolute;opacity:0;pointer-events:none}
+.sae-switch-pista{flex-shrink:0;width:38px;height:22px;border-radius:999px;background:#cbd5e1;position:relative;transition:background .15s}
+.sae-switch-pista::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.sae-switch.on .sae-switch-pista{background:#4361ee}
+.sae-switch.on .sae-switch-pista::after{transform:translateX(16px)}
+.sae-switch input:focus-visible + .sae-switch-pista{box-shadow:0 0 0 3px rgba(67,97,238,.25)}
+.sae-switch-txt{display:flex;flex-direction:column;min-width:0}
+.sae-switch-txt b{font-size:13.5px;font-weight:600}
+.sae-switch-txt small{font-size:11.5px;color:#64748b}
+
+.sae-pie{display:flex;align-items:center;gap:8px;padding:14px 24px;border-top:1px solid #e6e9f2;background:#fafbfd}
+.sae-pie-txt{margin-right:auto;font-size:12.5px;color:#64748b}
+.sae-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe3ec;background:#fff;color:#0f172a;border-radius:10px;padding:9px 16px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;min-height:40px}
+.sae-btn:hover{background:#f8fafc}
+.sae-btn:disabled{opacity:.55;cursor:default}
+.sae-btn-pri{background:#4361ee;border-color:#4361ee;color:#fff}
+.sae-btn-pri:hover{background:#3651d4}
+
+@media (max-width:640px){
+  .sae .modal-dialog{margin:0;max-width:none;min-height:100%;align-items:flex-end}
+  .sae .modal-content{border-radius:18px 18px 0 0}
+  .sae-cuerpo{padding:18px 16px;max-height:68vh}
+  .sae-cab{padding:18px 16px 12px}
+  .sae-tabs{padding:0 12px}
+  .sae-grid,.sae-dos,.sae-switches{grid-template-columns:1fr}
+  .sae-seg{grid-template-columns:repeat(2,1fr)}
+  .sae-aviso{flex-direction:column;align-items:stretch}
+  .sae-pie{padding:12px 16px}
+  .sae-pie-txt{display:none}
+  .sae-pie .sae-btn{flex:1}
+}

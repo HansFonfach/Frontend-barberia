@@ -33,11 +33,11 @@ import {
   getGananciasRequest,
   patchEstadoEmpresaRequest,
   patchSuscripcionEmpresaRequest,
-  patchCobroEmpresaRequest,
   postPagoEmpresaRequest,
   postRecordatorioVencimientoRequest,
   logoutSuperAdminRequest,
 } from "api/superAdmin";
+import ModalEditarEmpresa from "./ModalEditarEmpresa";
 
 const formatoPesos = (valor) =>
   valor || valor === 0 ? `$${Number(valor).toLocaleString("es-CL")}` : "—";
@@ -101,7 +101,13 @@ const estadoNegocio = (e) => {
   if (e.estado !== "activo") return { clave: "inactiva", texto: "Inactiva", tono: "gris" };
   if (e.estadoSuscripcion === "cancelado") return { clave: "suspendida", texto: "Cancelada", tono: "rojo" };
   if (e.estadoSuscripcion === "suspendido") return { clave: "suspendida", texto: "Suspendida", tono: "ambar" };
-  if (e.estadoSuscripcion === "trial") return { clave: "trial", texto: "Prueba", tono: "azul" };
+  if (e.estadoSuscripcion === "trial") {
+    // Días que le quedan de la prueba de 7 días (sin fecha: negocios antiguos)
+    const d = e.trial?.fin ? Math.ceil((new Date(e.trial.fin) - Date.now()) / 86400000) : null;
+    if (d === null) return { clave: "trial", texto: "Prueba", tono: "azul" };
+    if (d <= 0) return { clave: "trial", texto: d === 0 ? "Prueba · vence hoy" : `Prueba vencida hace ${-d} día${d === -1 ? "" : "s"}`, tono: "rojo" };
+    return { clave: "trial", texto: `Prueba · ${d} día${d === 1 ? "" : "s"}`, tono: d <= 2 ? "ambar" : "azul" };
+  }
   return { clave: "aldia", texto: "Al día", tono: "verde" };
 };
 
@@ -113,62 +119,6 @@ const alertaCobro = (e) => {
   if (d < 0) return { tono: "rojo", dias: d };
   if (d <= 7) return { tono: "ambar", dias: d };
   return null;
-};
-
-/* =====================================================
-   Modal: editar cobro (cuota mensual + día de pago)
-===================================================== */
-const ModalCobro = ({ empresa, onClose, onGuardado }) => {
-  const [cuotaMensual, setCuotaMensual] = useState(empresa?.cuotaMensual ?? "");
-  const [fechaPago, setFechaPago] = useState(empresa?.fechaPago ?? "");
-  const [guardando, setGuardando] = useState(false);
-
-  const guardar = async () => {
-    setGuardando(true);
-    try {
-      await patchCobroEmpresaRequest(empresa._id, {
-        cuotaMensual: cuotaMensual === "" ? undefined : Number(cuotaMensual),
-        fechaPago: fechaPago === "" ? undefined : Number(fechaPago),
-      });
-      onGuardado();
-      onClose();
-    } catch (error) {
-      Swal.fire("Error", error.response?.data?.message || "No se pudo guardar", "error");
-    } finally {
-      setGuardando(false);
-    }
-  };
-
-  return (
-    <Modal isOpen toggle={onClose} centered>
-      <ModalHeader toggle={onClose}>Cobro — {empresa.nombre}</ModalHeader>
-      <ModalBody>
-        <Form>
-          <FormGroup>
-            <label className="small font-weight-bold">Cuota mensual ($)</label>
-            <Input
-              type="number"
-              value={cuotaMensual}
-              onChange={(e) => setCuotaMensual(e.target.value)}
-            />
-          </FormGroup>
-          <FormGroup>
-            <label className="small font-weight-bold">Día de pago del mes (1-31)</label>
-            <Input
-              type="number"
-              min={1}
-              max={31}
-              value={fechaPago}
-              onChange={(e) => setFechaPago(e.target.value)}
-            />
-          </FormGroup>
-          <Button color="primary" block onClick={guardar} disabled={guardando}>
-            {guardando ? "Guardando..." : "Guardar"}
-          </Button>
-        </Form>
-      </ModalBody>
-    </Modal>
-  );
 };
 
 /* =====================================================
@@ -364,7 +314,7 @@ const SuperAdminDashboard = () => {
   const [ganancias, setGanancias] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [actualizando, setActualizando] = useState(false);
-  const [modalCobro, setModalCobro] = useState(null);
+  const [modalEditar, setModalEditar] = useState(null);
   const [modalPago, setModalPago] = useState(null);
   const [modalSuspender, setModalSuspender] = useState(null);
   const [busqueda, setBusqueda] = useState("");
@@ -503,7 +453,7 @@ const SuperAdminDashboard = () => {
           <FiMoreHorizontal />
         </DropdownToggle>
         <DropdownMenu right className="sa-menu">
-          <DropdownItem onClick={() => setModalCobro(e)}>Editar cobro</DropdownItem>
+          <DropdownItem onClick={() => setModalEditar(e._id)}>Editar negocio</DropdownItem>
           <DropdownItem onClick={() => enviarAvisoVencimiento(e)}>Avisar que vence hoy</DropdownItem>
           <DropdownItem tag="a" href={`/${e.slug}`} target="_blank" rel="noreferrer">
             Ver página pública <FiExternalLink size={12} />
@@ -721,7 +671,9 @@ const SuperAdminDashboard = () => {
                             <div className="sa-negocio">
                               <Avatar empresa={e} />
                               <div>
-                                <b>{e.nombre}</b>
+                                <button type="button" className="sa-nombre" onClick={() => setModalEditar(e._id)} title="Editar negocio">
+                                  {e.nombre}
+                                </button>
                                 <small>
                                   /{e.slug}
                                   {(rubroDe(e) || e.ciudad) && ` · ${[rubroDe(e), e.ciudad].filter(Boolean).join(" · ")}`}
@@ -758,7 +710,9 @@ const SuperAdminDashboard = () => {
                       <div className="sa-negocio">
                         <Avatar empresa={e} />
                         <div>
-                          <b>{e.nombre}</b>
+                          <button type="button" className="sa-nombre" onClick={() => setModalEditar(e._id)}>
+                            {e.nombre}
+                          </button>
                           <small>/{e.slug}</small>
                         </div>
                         <Pastilla tono={est.tono}>{est.texto}</Pastilla>
@@ -787,10 +741,10 @@ const SuperAdminDashboard = () => {
         </section>
       </main>
 
-      {modalCobro && (
-        <ModalCobro
-          empresa={modalCobro}
-          onClose={() => setModalCobro(null)}
+      {modalEditar && (
+        <ModalEditarEmpresa
+          empresaId={modalEditar}
+          onClose={() => setModalEditar(null)}
           onGuardado={cargarTodo}
         />
       )}
@@ -922,6 +876,8 @@ const CSS = `
 .sa-lista-movil{display:none}
 .sa-sin-ciudad{margin-left:6px;font-size:10.5px;font-weight:700;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:999px;padding:1px 7px;cursor:help}
 .sa-menu .sa-menu-ambar{color:#b45309}
+.sa-nombre{border:0;background:none;padding:0;text-align:left;font-weight:600;color:var(--sa-txt);cursor:pointer;font-size:14px}
+.sa-nombre:hover{color:var(--sa-azul);text-decoration:underline}
 .sa-solo-pc{display:inline}
 
 @media (max-width:1024px){

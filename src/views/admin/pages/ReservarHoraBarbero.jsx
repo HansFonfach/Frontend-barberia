@@ -1,5 +1,6 @@
 // src/views/admin/pages/ReservarHoraBarbero.jsx
 import React from "react";
+import InputTelefono from "components/InputTelefono";
 import {
   Container,
   Card,
@@ -11,7 +12,6 @@ import {
   Button,
 } from "reactstrap";
 import { CalendarCheck, Scissors, UserPlus } from "lucide-react";
-import { FaPhone } from "react-icons/fa";
 import Swal from "sweetalert2";
 import UserHeader from "components/Headers/UserHeader.js";
 
@@ -406,61 +406,12 @@ const ReservarHoraBarbero = () => {
           />
 
           {/* Teléfono */}
-          <div className="mb-2">
-            <div
-              className="d-flex align-items-center rounded"
-              style={{ border: "1px solid #cad1d7", backgroundColor: "#fff" }}
-            >
-              <div
-                className="d-flex align-items-center px-3 py-2"
-                style={{
-                  backgroundColor: "#f7fafc",
-                  borderRight: "1px solid #cad1d7",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                <FaPhone size={13} className="me-2" style={{ color: theme.primary }} />
-                <span
-                  className="text-muted fw-bold"
-                  style={{ fontSize: "0.85rem" }}
-                >
-                  +569
-                </span>
-              </div>
-              <input
-                placeholder="Teléfono (8 dígitos)"
-                type="text"
-                value={invitado.telefono}
-                onChange={(e) => {
-                  let value = e.target.value.replace(/\D/g, "");
-                  if (value.length > 8) value = value.slice(0, 8);
-                  setInvitado({ ...invitado, telefono: value });
-                }}
-                className="form-control"
-                style={{
-                  border: "none",
-                  boxShadow: "none",
-                  backgroundColor: "transparent",
-                }}
-              />
-              {invitado.telefono && (
-                <div className="px-2">
-                  {invitado.telefono.length === 8 ? (
-                    <span className="fw-bold" style={{ color: theme.primary }}>✓</span>
-                  ) : (
-                    <span className="text-muted small">
-                      {invitado.telefono.length}/8
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
-            {invitado.telefono && invitado.telefono.length !== 8 && (
-              <small className="text-danger ms-1">
-                El teléfono debe tener 8 dígitos
-              </small>
-            )}
-          </div>
+          <InputTelefono
+            className="mb-2"
+            value={invitado.telefono}
+            onChange={(e) => setInvitado({ ...invitado, telefono: e.target.value })}
+            color={theme.primary}
+          />
 
           <Input
             className="mb-3"

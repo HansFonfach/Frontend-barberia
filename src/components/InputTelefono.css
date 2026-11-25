@@ -1,0 +1,11 @@
+/* Campo de celular (components/InputTelefono.jsx): el borde de foco va en
+   el contenedor, porque el input de adentro no tiene borde propio. */
+.tel-cl:focus-within {
+  border-color: #5e72e4;
+  box-shadow: 0 3px 9px rgba(50, 50, 9, 0), 3px 4px 8px rgba(94, 114, 228, 0.1);
+}
+.tel-cl input::placeholder { color: #adb5bd; }
+.tel-cl-cx:focus-within {
+  border-color: var(--cx-acc, #16a34a);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cx-acc, #16a34a) 14%, transparent);
+}

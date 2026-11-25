@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import InputTelefono from "components/InputTelefono";
 import { useParams } from "react-router-dom";
 import { Button, Card, CardBody, CardHeader, Col, Container, FormGroup, Input, Label, Row, Spinner } from "reactstrap";
 import Swal from "sweetalert2";
@@ -360,11 +361,10 @@ const ConfiguracionReservasMesa = ({ seccion }) => {
                 <Col md="6">
                   <FormGroup>
                     <Label for="cfg-wa-consultas">WhatsApp para consultas (opcional)</Label>
-                    <Input
+                    <InputTelefono
                       id="cfg-wa-consultas"
+                      name="whatsapp"
                       value={form.contactoWeb?.whatsapp || ""}
-                      maxLength={25}
-                      placeholder="+56 9 1234 5678"
                       onChange={(e) => set("contactoWeb", { ...(form.contactoWeb || {}), whatsapp: e.target.value })}
                     />
                     <small className="text-muted">

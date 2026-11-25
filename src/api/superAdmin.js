@@ -7,6 +7,11 @@ export const logoutSuperAdminRequest = () => axiosSuperAdmin.post("/superadmin/l
 
 export const getEmpresasRequest = () => axiosSuperAdmin.get("/superadmin/empresas");
 
+export const getEmpresaDetalleRequest = (id) => axiosSuperAdmin.get(`/superadmin/empresas/${id}`);
+
+// Editar negocio: manda solo los campos que cambiaron
+export const patchEmpresaRequest = (id, cambios) => axiosSuperAdmin.patch(`/superadmin/empresas/${id}`, cambios);
+
 export const patchEstadoEmpresaRequest = (id, estado) =>
   axiosSuperAdmin.patch(`/superadmin/empresas/${id}/estado`, { estado });
 

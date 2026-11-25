@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import InputTelefono from "components/InputTelefono";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Button, Card, CardBody, Col, Container, FormGroup, Input, Label, Row, Spinner } from "reactstrap";
 import { BellRing, CalendarCheck, Check, ChevronLeft, Info, MessageCircle, Phone } from "lucide-react";
@@ -845,7 +846,7 @@ const ReservarMesa = () => {
             <Col md="6">
               <FormGroup>
                 <Label for="rm-telefono">Teléfono</Label>
-                <Input id="rm-telefono" type="tel" value={datos.telefono} maxLength={25} autoComplete="tel" placeholder="+56 9 ..." onChange={(e) => setDato("telefono", e.target.value)} />
+                <InputTelefono id="rm-telefono" value={datos.telefono} onChange={(e) => setDato("telefono", e.target.value)} color={theme.primary} />
               </FormGroup>
             </Col>
             <Col md="12">

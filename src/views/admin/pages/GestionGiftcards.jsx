@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import InputTelefono from "components/InputTelefono";
 import { Col, Container, FormGroup, Input, Label, Modal, ModalBody, ModalFooter, ModalHeader, Row, Spinner } from "reactstrap";
 import Swal from "sweetalert2";
 import UserHeader from "components/Headers/UserHeader";
@@ -705,7 +706,7 @@ const GestionGiftcards = () => {
             <Col md="4">
               <FormGroup>
                 <Label>Su teléfono (opcional)</Label>
-                <Input value={nf.compradorTelefono} onChange={setNf("compradorTelefono")} maxLength={30} />
+                <InputTelefono name="compradorTelefono" value={nf.compradorTelefono} onChange={setNf("compradorTelefono")} />
               </FormGroup>
             </Col>
           </Row>

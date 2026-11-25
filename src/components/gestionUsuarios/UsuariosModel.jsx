@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { celularCompleto } from "utils/telefono";
+import InputTelefono from "components/InputTelefono";
 import {
   Modal,
   ModalBody,
@@ -100,6 +102,11 @@ const UsuarioModal = ({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const tel = esProfesional ? usuario?.telefono : formData.telefono;
+    if (tel && !celularCompleto(tel)) {
+      setError("El celular está incompleto: son 8 números después del +56 9.");
+      return;
+    }
     setLoading(true);
     setError(null);
 
@@ -233,7 +240,7 @@ const UsuarioModal = ({
     }
 
     if (campo.type === "checkbox") {
-      const valorActual = usuario?.[campo.name] ?? false;
+      const valorActual = usuario?.[campo.name] ?? campo.porDefecto ?? false;
       return (
         <FormGroup key={campo.name} check className="mb-3">
           <Label check style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -367,14 +374,12 @@ const UsuarioModal = ({
 
             <FormGroup>
               <Label>Teléfono</Label>
-              <Input
+              <InputTelefono
                 name="telefono"
-                type="text"
                 value={
                   esProfesional ? usuario?.telefono || "" : formData.telefono
                 }
                 onChange={esProfesional ? onFieldChange : handleChangeLocal}
-                placeholder="Teléfono"
               />
             </FormGroup>
           </div>
