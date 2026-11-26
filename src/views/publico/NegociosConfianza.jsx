@@ -35,10 +35,10 @@ const CATEGORIA_DEFAULT = { label: "Negocio", color: "#6c757d" };
 
 // Una empresa puede tener el rubro guardado en "rubro" (vigente) o en
 // "tipo" (antiguo). Se prioriza "rubro" porque es el campo obligatorio hoy.
-const claveCategoria = (empresa) => (empresa.rubro || empresa.tipo || "").toLowerCase().trim();
+export const claveCategoria = (empresa) => (empresa.rubro || empresa.tipo || "").toLowerCase().trim();
 const getCategoria = (empresa) => CATEGORIAS[claveCategoria(empresa)] || CATEGORIA_DEFAULT;
 
-const isOpen = (horarioStr) => {
+export const isOpen = (horarioStr) => {
   if (!horarioStr) return null;
   const now = new Date();
   const dayIndex = now.getDay();
@@ -58,7 +58,7 @@ const isOpen = (horarioStr) => {
   return currentMinutes >= openMinutes && currentMinutes < closeMinutes;
 };
 
-const getHorarioDisplay = (horarioStr) => {
+export const getHorarioDisplay = (horarioStr) => {
   if (!horarioStr) return null;
   const m = horarioStr.match(/(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/);
   return m ? `${m[1]} – ${m[2]}` : horarioStr;
@@ -81,12 +81,12 @@ const textoSobre = (color) => {
 // Color de la marca. El azul por defecto de la plantilla (#5e72e4) no cuenta
 // como color propio: en ese caso se usa el color del rubro.
 const COLOR_PLANTILLA = "#5e72e4";
-const colorDeMarca = (empresa) => {
+export const colorDeMarca = (empresa) => {
   const c = String(empresa.colores?.primario || "").trim();
   return c && c.toLowerCase() !== COLOR_PLANTILLA ? c : null;
 };
 
-const iniciales = (nombre = "") =>
+export const iniciales = (nombre = "") =>
   nombre
     .split(/\s+/)
     .filter(Boolean)

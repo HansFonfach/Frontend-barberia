@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import SugerenciaCorreo from "components/SugerenciaCorreo";
 import {
   BrowserRouter,
   Routes,
@@ -302,6 +303,8 @@ root.render(
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>
+      {/* "¿Quisiste decir …@gmail.com?" en todos los campos de correo */}
+      <SugerenciaCorreo />
     </BrowserRouter>
     </ErrorBoundary>
   </React.StrictMode>,

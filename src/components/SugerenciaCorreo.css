@@ -1,0 +1,12 @@
+/* "¿Quisiste decir …?" bajo los campos de correo (components/SugerenciaCorreo.jsx) */
+.sgc{position:fixed;z-index:2100;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;box-shadow:0 10px 24px -10px rgba(15,23,42,.35);font-family:inherit;font-size:13px;line-height:1.35;color:#78350f;animation:sgc-in .15s ease-out}
+.sgc-arriba{transform:translateY(-100%)}
+.sgc-txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.sgc-txt b{font-weight:700;color:#451a03}
+.sgc-txt u{text-decoration:none;background:#fde68a;border-radius:3px;padding:0 2px}
+.sgc-si{flex-shrink:0;border:0;background:#b45309;color:#fff;font-weight:600;font-size:12.5px;border-radius:7px;padding:6px 10px;cursor:pointer;line-height:1}
+.sgc-si:hover{background:#92400e}
+.sgc-no{flex-shrink:0;border:0;background:transparent;color:#92400e;font-size:18px;line-height:1;width:26px;height:26px;border-radius:6px;cursor:pointer}
+.sgc-no:hover{background:#fde68a}
+@keyframes sgc-in{from{opacity:0;margin-top:-4px}to{opacity:1;margin-top:0}}
+.sgc-arriba{animation:none}
