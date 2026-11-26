@@ -35,6 +35,7 @@ import {
   patchSuscripcionEmpresaRequest,
   postPagoEmpresaRequest,
   postRecordatorioVencimientoRequest,
+  getLinkPagoRequest,
   logoutSuperAdminRequest,
 } from "api/superAdmin";
 import ModalEditarEmpresa from "./ModalEditarEmpresa";
@@ -410,6 +411,31 @@ const SuperAdminDashboard = () => {
     }
   };
 
+  const copiarLinkPago = async (empresa) => {
+    try {
+      const { data } = await getLinkPagoRequest(empresa._id);
+      let copiado = false;
+      try {
+        await navigator.clipboard.writeText(data.link);
+        copiado = true;
+      } catch (_) {}
+      const mensaje = `Hola! Aquí puedes pagar tu plan de AgendaFonfach con tarjeta: ${data.link}`;
+      Swal.fire({
+        icon: "success",
+        title: copiado ? "Link copiado" : "Link de pago",
+        html: `<p style="font-size:14px">Mándaselo a <b>${empresa.nombre}</b>. Sirve aunque esté suspendido.</p>
+               <input class="swal2-input" style="font-size:12px" readonly value="${data.link}" onclick="this.select()" />`,
+        showCancelButton: true,
+        confirmButtonText: "Enviar por WhatsApp",
+        cancelButtonText: "Cerrar",
+      }).then((r) => {
+        if (r.isConfirmed) window.open(`https://wa.me/?text=${encodeURIComponent(mensaje)}`, "_blank");
+      });
+    } catch (error) {
+      Swal.fire("Error", error.response?.data?.message || "No se pudo generar el link", "error");
+    }
+  };
+
   // ───── Datos derivados ─────
   const porCobrar = useMemo(
     () =>
@@ -454,6 +480,7 @@ const SuperAdminDashboard = () => {
         </DropdownToggle>
         <DropdownMenu right className="sa-menu">
           <DropdownItem onClick={() => setModalEditar(e._id)}>Editar negocio</DropdownItem>
+          <DropdownItem onClick={() => copiarLinkPago(e)}>Copiar link de pago</DropdownItem>
           <DropdownItem onClick={() => enviarAvisoVencimiento(e)}>Avisar que vence hoy</DropdownItem>
           <DropdownItem tag="a" href={`/${e.slug}`} target="_blank" rel="noreferrer">
             Ver página pública <FiExternalLink size={12} />

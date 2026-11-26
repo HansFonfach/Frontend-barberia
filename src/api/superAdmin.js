@@ -9,6 +9,9 @@ export const getEmpresasRequest = () => axiosSuperAdmin.get("/superadmin/empresa
 
 export const getEmpresaDetalleRequest = (id) => axiosSuperAdmin.get(`/superadmin/empresas/${id}`);
 
+// Link para que el negocio pague su plan con tarjeta (sin iniciar sesión)
+export const getLinkPagoRequest = (id) => axiosSuperAdmin.get(`/superadmin/empresas/${id}/link-pago`);
+
 // Editar negocio: manda solo los campos que cambiaron
 export const patchEmpresaRequest = (id, cambios) => axiosSuperAdmin.patch(`/superadmin/empresas/${id}`, cambios);
 

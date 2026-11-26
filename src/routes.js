@@ -38,6 +38,7 @@ import ReservarHoraInvitado from "views/invitados/pages/ReservaInvitado";
 import CancelarInvitado from "views/invitados/pages/CancelarInvitado";
 import VerificarCuenta from "views/publico/VerificarCuenta";
 import ConfiguracionEmpresa from "views/admin/ConfiguracionEmpresa";
+import MiPlan from "views/admin/pages/MiPlan";
 import GestionVacaciones from "views/admin/pages/GestionVacaciones";
 import RegistrarNegocio from "views/publico/RegistrarNegocio";
 import ConfirmacionResultado from "views/publico/ConfirmacionResultado";
@@ -930,6 +931,15 @@ export const barberoRoutes = [
         name: "Configuración",
         icon: "ni ni-settings text-purple",
         component: <ConfiguracionEmpresa />,
+        layout: "/admin",
+        todosLosRubros: true,
+      },
+      {
+        // Mensualidad de AgendaFonfach: pagar con tarjeta / pago automático
+        path: "/mi-plan",
+        name: "Mi plan",
+        icon: "ni ni-credit-card text-orange",
+        component: <MiPlan />,
         layout: "/admin",
         todosLosRubros: true,
       },

@@ -58,6 +58,7 @@ import VerGiftcard from "views/publico/VerGiftcard";
 import Directorio from "views/publico/Directorio";
 import VerificarCuenta from "views/publico/VerificarCuenta";
 import RegistrarNegocio from "views/publico/RegistrarNegocio";
+import PagarPlan from "views/publico/PagarPlan";
 import ConfirmacionResultado from "views/publico/ConfirmacionResultado";
 import { ProductoProvider } from "context/ProductoContext";
 import { VentaDirectaProvider } from "context/VentaDirectaContext";
@@ -128,6 +129,8 @@ root.render(
         <Routes>
           <Route path="/" element={<Principal />} />
           <Route path="/registro-negocio" element={<RegistrarNegocio />} />
+          {/* Pago de la mensualidad de AgendaFonfach (link firmado, sin login) */}
+          <Route path="/pagar-plan/:token" element={<PagarPlan />} />
           {/* Directorio de negocios por ciudad y rubro (para Google) */}
           <Route path="/negocios" element={<Directorio />} />
           <Route path="/negocios/:ciudad" element={<Directorio />} />

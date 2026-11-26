@@ -17,6 +17,7 @@ const LogoAgendaFonfach = ({ alto = 54, className = "" }) => (
     height={alto}
     alt="AgendaFonfach — Simplifica tus Reservas"
     className={`af-logo-img ${className}`}
+    style={{ mixBlendMode: "multiply" }}
     decoding="async"
   />
 );

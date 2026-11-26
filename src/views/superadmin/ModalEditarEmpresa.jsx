@@ -254,6 +254,12 @@ const ModalEditarEmpresa = ({ empresaId, onClose, onGuardado }) => {
               ))}
             </div>
             <p className="sae-ayuda sae-mb">{estadoActual?.ayuda}</p>
+            {ficha.pagoAutomatico?.estado && ficha.pagoAutomatico.estado !== "inactivo" && (
+              <div className={`sae-nota ${ficha.pagoAutomatico.estado === "activo" ? "" : "sae-nota-ambar"}`} style={{ marginTop: 0, marginBottom: 18 }}>
+                Pago automático con Mercado Pago: <b>{ficha.pagoAutomatico.estado}</b>
+                {ficha.pagoAutomatico.email ? ` · ${ficha.pagoAutomatico.email}` : ""}
+              </div>
+            )}
 
             <div className="sae-grid">
               {f.estadoSuscripcion === "trial" && (
