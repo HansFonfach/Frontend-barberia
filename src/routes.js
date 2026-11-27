@@ -38,7 +38,7 @@ import ReservarHoraInvitado from "views/invitados/pages/ReservaInvitado";
 import CancelarInvitado from "views/invitados/pages/CancelarInvitado";
 import VerificarCuenta from "views/publico/VerificarCuenta";
 import ConfiguracionEmpresa from "views/admin/ConfiguracionEmpresa";
-import MiPlan from "views/admin/pages/MiPlan";
+// import MiPlan from "views/admin/pages/MiPlan"; // oculto por ahora (ver "Mi plan" más abajo)
 import GestionVacaciones from "views/admin/pages/GestionVacaciones";
 import RegistrarNegocio from "views/publico/RegistrarNegocio";
 import ConfirmacionResultado from "views/publico/ConfirmacionResultado";
@@ -934,15 +934,16 @@ export const barberoRoutes = [
         layout: "/admin",
         todosLosRubros: true,
       },
-      {
-        // Mensualidad de AgendaFonfach: pagar con tarjeta / pago automático
-        path: "/mi-plan",
-        name: "Mi plan",
-        icon: "ni ni-credit-card text-orange",
-        component: <MiPlan />,
-        layout: "/admin",
-        todosLosRubros: true,
-      },
+      // "Mi plan" (pagar la mensualidad con tarjeta / pago automático) queda
+      // oculto por ahora. Para volver a mostrarlo, descomenta este bloque.
+      // {
+      //   path: "/mi-plan",
+      //   name: "Mi plan",
+      //   icon: "ni ni-credit-card text-orange",
+      //   component: <MiPlan />,
+      //   layout: "/admin",
+      //   todosLosRubros: true,
+      // },
       {
         // Panel de estadísticas de barbería/salón (reservas + suscripciones):
         // no aplica al modelo de gimnasio (membresías + clases), por eso se
