@@ -128,9 +128,16 @@ const FechasEspecialesMesa = ({ horario }) => {
   const textoNormal = (d) =>
     d.especial
       ? "fecha especial"
-      : d.abiertoNormal
-        ? "horario normal"
-        : `los ${DIAS_SEMANA[diaDe(d.fecha)].toLowerCase()} no se abre`;
+      : d.cerradoPorFeriado
+        ? "los feriados quedan cerrados"
+        : d.abiertoNormal
+          ? "horario normal"
+          : `los ${DIAS_SEMANA[diaDe(d.fecha)].toLowerCase()} no se abre`;
+
+  // Para abrir un feriado: el horario normal de ese día de la semana o, si
+  // ese día no se abre, el sugerido
+  const horarioParaAbrir = (d) =>
+    d.desdeNormal && d.hastaNormal ? { desde: d.desdeNormal, hasta: d.hastaNormal } : sugerido;
 
   return (
     <Card className="shadow-sm mb-4">
@@ -242,7 +249,7 @@ const FechasEspecialesMesa = ({ horario }) => {
                     disabled={guardando}
                     onClick={() => quitar(f.fecha)}
                   >
-                    Volver al horario normal
+                    {f.esFeriado && f.abierto ? "Volver a cerrarlo (feriado)" : "Volver al horario normal"}
                   </Button>
                 </div>
               ))
@@ -277,7 +284,7 @@ const FechasEspecialesMesa = ({ horario }) => {
                         disabled={guardando}
                         onClick={() => quitar(d.fecha)}
                       >
-                        Volver al horario normal
+                        {d.esFeriado && d.especial.abierto ? "Volver a cerrarlo" : "Volver al horario normal"}
                       </Button>
                     ) : d.abierto ? (
                       <Button
@@ -298,13 +305,11 @@ const FechasEspecialesMesa = ({ horario }) => {
                         outline
                         color="success"
                         className="m-0"
-                        disabled={guardando || !sugerido.desde}
-                        title={!sugerido.desde ? "Primero define el horario de algún día de la semana" : undefined}
-                        onClick={() =>
-                          guardar(d.fecha, { abierto: true, desde: sugerido.desde, hasta: sugerido.hasta, motivo: d.nombre })
-                        }
+                        disabled={guardando || !horarioParaAbrir(d).desde}
+                        title={!horarioParaAbrir(d).desde ? "Primero define el horario de algún día de la semana" : undefined}
+                        onClick={() => guardar(d.fecha, { abierto: true, ...horarioParaAbrir(d), motivo: d.nombre })}
                       >
-                        Abrir este día ({sugerido.desde} a {sugerido.hasta})
+                        Abrir este día ({horarioParaAbrir(d).desde} a {horarioParaAbrir(d).hasta})
                       </Button>
                     )}
                   </div>

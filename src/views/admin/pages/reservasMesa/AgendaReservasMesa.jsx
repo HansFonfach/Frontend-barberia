@@ -58,10 +58,15 @@ const AgendaReservasMesa = () => {
     [configuracion],
   );
   // Fechas especiales: abrir un día cerrado o cerrar uno abierto (mandan sobre el horario semanal)
-  const fechasEspeciales = useMemo(
-    () => new Map((configuracion?.fechasEspeciales || []).map((f) => [f.fecha, !!f.abierto])),
-    [configuracion],
-  );
+  const fechasEspeciales = useMemo(() => {
+    const m = new Map();
+    // Feriados cerrados por defecto (salvo que el local los abra)
+    if (configuracion?.feriadosCerrados !== false) {
+      for (const f of configuracion?.feriados || []) m.set(f, false);
+    }
+    for (const f of configuracion?.fechasEspeciales || []) m.set(f.fecha, !!f.abierto);
+    return m;
+  }, [configuracion]);
 
   const totales = datos.dias.reduce(
     (t, d) => ({ reservas: t.reservas + d.reservas, personas: t.personas + d.personas }),

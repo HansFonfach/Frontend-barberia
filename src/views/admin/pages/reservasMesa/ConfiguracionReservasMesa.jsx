@@ -264,11 +264,27 @@ const ConfiguracionReservasMesa = ({ seccion }) => {
                   </Row>
                 );
               })}
+              <div className="pt-3">
+                <Interruptor
+                  id="feriados-cerrados"
+                  checked={form.feriadosCerrados !== false}
+                  onChange={(v) => set("feriadosCerrados", v)}
+                >
+                  Cerrar los feriados
+                </Interruptor>
+                <small className="text-muted d-block">
+                  {form.feriadosCerrados !== false
+                    ? "Los feriados no reciben reservas. Si quieres abrir alguno, hazlo en Fechas especiales."
+                    : "Los feriados siguen el horario normal de su día de la semana."}
+                </small>
+              </div>
             </Seccion>
             )}
 
             {/* Abrir o cerrar un día puntual (se guarda al tiro, aparte del botón Guardar) */}
-            {ver("horarios") && configuracion && <FechasEspecialesMesa horario={form.horario} />}
+            {ver("horarios") && configuracion && (
+              <FechasEspecialesMesa key={configuracion.updatedAt || "nueva"} horario={form.horario} />
+            )}
 
             {ver("horarios") && (
             <Seccion titulo="Reglas de reserva">
