@@ -500,8 +500,24 @@ const GestionHorarios = () => {
       setServiciosSeleccionados([]); // ✅ limpiar selección
       setUsarPrecioEspecial(false);
       setPreciosPorServicio({});
+      // Aviso: los servicios que duran más que la hora extra no se van a
+      // poder reservar en ella (el cliente no la verá para esos servicios).
+      const aMinutos = (h) => {
+        const [hh, mm] = h.split(":").map(Number);
+        return hh * 60 + mm;
+      };
+      const minutosExtra = aMinutos(nuevaHoraFin) - aMinutos(nuevaHora);
+      const serviciosDeLaExtra = serviciosSeleccionados.length
+        ? serviciosDisponibles.filter((s) => serviciosSeleccionados.includes(s.servicioId))
+        : serviciosDisponibles;
+      const noCaben = serviciosDeLaExtra.filter((s) => Number(s.duracion) > minutosExtra);
+      const avisoDuracion = !noCaben.length
+        ? ""
+        : noCaben.length === serviciosDeLaExtra.length
+          ? ` Ojo: ningún servicio cabe en ${minutosExtra} min, así que nadie la podrá reservar. Alarga la hora de fin.`
+          : ` Ojo: ${noCaben.map((s) => s.nombre).join(", ")} dura${noCaben.length > 1 ? "n" : ""} más de ${minutosExtra} min y no se podrá${noCaben.length > 1 ? "n" : ""} reservar en esta hora extra.`;
       setMensaje(
-        `Hora extra ${nuevaHora} a ${nuevaHoraFin} agregada correctamente`,
+        `Hora extra ${nuevaHora} a ${nuevaHoraFin} agregada correctamente.${avisoDuracion}`,
       );
       await refetch();
     } catch (err) {
