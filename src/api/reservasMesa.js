@@ -15,6 +15,11 @@ export const getAfectadasBloqueoMesa = (id) => axiosPrivate.get(`${BASE}/bloqueo
 export const postCancelarAfectadasBloqueoMesa = (id, data) =>
   axiosPrivate.post(`${BASE}/bloqueos/${id}/cancelar-afectadas`, data);
 
+// Fechas especiales: abrir un día que normalmente está cerrado o cerrar uno abierto (ej. feriado)
+export const getFechasEspecialesMesa = () => axiosPrivate.get(`${BASE}/fechas-especiales`);
+export const putFechaEspecialMesa = (fecha, data) => axiosPrivate.put(`${BASE}/fechas-especiales/${fecha}`, data);
+export const deleteFechaEspecialMesa = (fecha) => axiosPrivate.delete(`${BASE}/fechas-especiales/${fecha}`);
+
 export const getDisponibilidadMesa = ({ fecha, personas, excluir }) =>
   axiosPrivate.get(`${BASE}/disponibilidad`, {
     params: { fecha, personas, ...(excluir ? { excluir } : {}) },

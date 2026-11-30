@@ -57,6 +57,11 @@ const AgendaReservasMesa = () => {
     () => new Set((configuracion?.horario || []).filter((h) => h.abierto).map((h) => h.dia)),
     [configuracion],
   );
+  // Fechas especiales: abrir un día cerrado o cerrar uno abierto (mandan sobre el horario semanal)
+  const fechasEspeciales = useMemo(
+    () => new Map((configuracion?.fechasEspeciales || []).map((f) => [f.fecha, !!f.abierto])),
+    [configuracion],
+  );
 
   const totales = datos.dias.reduce(
     (t, d) => ({ reservas: t.reservas + d.reservas, personas: t.personas + d.personas }),
@@ -139,7 +144,9 @@ const AgendaReservasMesa = () => {
                       if (!d) return <div key={`v-${i}`} />;
                       const fecha = `${mes}-${pad(d)}`;
                       const info = porFecha.get(fecha);
-                      const cerrado = diasAbiertos.size > 0 && !diasAbiertos.has(diaSemana(y, m, d));
+                      const cerrado = fechasEspeciales.has(fecha)
+                        ? !fechasEspeciales.get(fecha)
+                        : diasAbiertos.size > 0 && !diasAbiertos.has(diaSemana(y, m, d));
                       const bloqueado = bloqueadas.get(fecha);
                       return (
                         <button

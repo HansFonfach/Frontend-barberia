@@ -46,6 +46,15 @@ const diaDe = (fecha) => {
   return new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay();
 };
 
+// ¿Se reciben reservas ese día? Una fecha especial (abrir un lunes puntual,
+// cerrar un feriado) manda sobre el horario semanal.
+const abreElDia = (info, fecha) => {
+  if (!info || !fecha) return false;
+  if ((info.fechasCerradas || []).includes(fecha)) return false;
+  if ((info.fechasAbiertas || []).includes(fecha)) return true;
+  return (info.diasAbiertos || []).includes(diaDe(fecha));
+};
+
 const DISP_VACIA = { horas: [], cargando: false, grupoGrande: false, cerrado: false, avisos: [], diaEspecial: null, hayLugar: false };
 
 /** Etiqueta corta de un día especial: "Solo por orden de llegada", "Sin reservas"... */
@@ -196,7 +205,7 @@ const ReservarMesa = () => {
 
   const n = Number(personas);
   const diaCerrado = useMemo(
-    () => !!(fecha && info?.diasAbiertos && !info.diasAbiertos.includes(diaDe(fecha))),
+    () => !!(fecha && info?.diasAbiertos && !abreElDia(info, fecha)),
     [fecha, info],
   );
   // Día completo sin reservas o solo por orden de llegada (se sabe sin esperar la API)
@@ -254,7 +263,7 @@ const ReservarMesa = () => {
     if (!info?.hoy || !info?.diasAbiertos) return [];
     const dias = [];
     for (let i = 0, f = info.hoy; dias.length < 6 && i < 60 && f <= info.hasta; i += 1, f = sumarDias(info.hoy, i)) {
-      if (info.diasAbiertos.includes(diaDe(f))) dias.push(f);
+      if (abreElDia(info, f)) dias.push(f);
     }
     return dias;
   }, [info]);
@@ -737,6 +746,8 @@ const ReservarMesa = () => {
           {info?.diasAbiertos && (
             <small className="text-muted d-block mt-2">
               Recibimos reservas los {info.diasAbiertos.map((d) => DIAS_SEMANA[d].toLowerCase()).join(", ")}.
+              {(info.fechasAbiertas || []).length > 0 &&
+                ` También abrimos el ${info.fechasAbiertas.map((f) => fechaLarga(f)).join(", ")}.`}
             </small>
           )}
           {fecha && diaCerrado && <div className="alert alert-light border small mt-3 mb-0">Ese día no recibimos reservas. Prueba otra fecha.</div>}

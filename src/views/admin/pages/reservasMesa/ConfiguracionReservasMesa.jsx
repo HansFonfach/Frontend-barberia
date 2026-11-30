@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import InputTelefono from "components/InputTelefono";
 import { useParams } from "react-router-dom";
 import { Button, Card, CardBody, CardHeader, Col, Container, FormGroup, Input, Label, Row, Spinner } from "reactstrap";
+import FechasEspecialesMesa from "components/reservasMesa/FechasEspecialesMesa";
 import Swal from "sweetalert2";
 import { Plus, Trash2, ArrowUp, ArrowDown } from "lucide-react";
 import EncabezadoReservasMesa from "components/reservasMesa/EncabezadoReservasMesa";
@@ -265,6 +266,9 @@ const ConfiguracionReservasMesa = ({ seccion }) => {
               })}
             </Seccion>
             )}
+
+            {/* Abrir o cerrar un día puntual (se guarda al tiro, aparte del botón Guardar) */}
+            {ver("horarios") && configuracion && <FechasEspecialesMesa horario={form.horario} />}
 
             {ver("horarios") && (
             <Seccion titulo="Reglas de reserva">
