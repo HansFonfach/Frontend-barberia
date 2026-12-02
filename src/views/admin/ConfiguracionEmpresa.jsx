@@ -1044,6 +1044,7 @@ const ConfiguracionEmpresa = () => {
       correo: empresa.correo || "",
       profesional: empresa.profesional || "",
       mensajeBienvenida: empresa.mensajeBienvenida || "",
+      tituloDestacados: empresa.tituloDestacados || "",
       redes: {
         instagram: empresa.redes?.instagram || "",
         facebook: empresa.redes?.facebook || "",
@@ -1506,6 +1507,20 @@ const ConfiguracionEmpresa = () => {
                             }
                             style={{ borderRadius: 8, resize: "vertical" }}
                             placeholder="¡Bienvenido! Reserva tu hora en segundos..."
+                          />
+                        </Field>
+                      </Col>
+                      <Col md={12}>
+                        <Field
+                          label="Título de los servicios destacados"
+                          hint='Título del recuadro con tus servicios destacados al inicio de tu página. Si lo dejas vacío dice "Servicios destacados".'
+                        >
+                          <Input
+                            value={form.tituloDestacados}
+                            maxLength={40}
+                            onChange={(e) => set("tituloDestacados", e.target.value)}
+                            style={{ borderRadius: 8 }}
+                            placeholder="Servicios destacados"
                           />
                         </Field>
                       </Col>

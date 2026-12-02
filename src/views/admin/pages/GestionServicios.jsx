@@ -439,7 +439,8 @@ const GestionServicios = () => {
                   <option value="principal">Muy destacado (★ Recomendado)</option>
                 </Input>
                 <small className="text-muted">
-                  Aparece en el recuadro "Servicios destacados" al inicio de tu página.
+                  Aparece en el recuadro de servicios destacados al inicio de tu página (su título lo
+                  cambias en Configuración → General).
                 </small>
               </FormGroup>
             )}

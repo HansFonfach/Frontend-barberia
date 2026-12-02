@@ -411,7 +411,9 @@ const LandingNegocio = ({ empresa, slug, servicios = [], profesionales = [], the
                 </div>
               )}
               <div className="ln-destacados-tit">
-                <span className="ln-eyebrow">{textos.tituloDestacados || "Servicios destacados"}</span>
+                <span className="ln-eyebrow">
+                  {empresa.tituloDestacados?.trim() || textos.tituloDestacados || "Servicios destacados"}
+                </span>
                 <span className="ln-mut ln-small">{servicios.length} en total</span>
               </div>
               {destacados.map((s) => {
