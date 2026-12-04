@@ -1,0 +1,183 @@
+/* Asignar horarios (WizardBarberos.jsx) — prefijo hb- */
+
+.hb-dia {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.hb-dia.on {
+  border-color: #dfe3ff;
+  box-shadow: 0 2px 10px rgba(50, 50, 93, 0.06);
+}
+.hb-dia.off {
+  background: #fafbfc;
+}
+
+/* Cabecera: switch + día + resumen + bloques */
+.hb-cab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+}
+.hb-cab .custom-switch {
+  margin: 0;
+  padding-left: 2.6rem;
+}
+.hb-nombre {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #32325d;
+  min-width: 92px;
+}
+.hb-dia.off .hb-nombre {
+  color: #8898aa;
+}
+.hb-resumen {
+  font-size: 0.82rem;
+  color: #8898aa;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hb-dia.on .hb-resumen {
+  color: #525f7f;
+}
+.hb-bloques {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #5e72e4;
+  background: #fff;
+  color: #5e72e4;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.hb-bloques.lleno {
+  background: #5e72e4;
+  color: #fff;
+}
+.hb-bloques:hover {
+  background: #4c5fd5;
+  border-color: #4c5fd5;
+  color: #fff;
+}
+
+/* Cuerpo: jornada · colación · intervalo */
+.hb-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.5fr) minmax(0, 0.7fr);
+  gap: 14px;
+  padding: 0 18px 16px;
+}
+.hb-grupo {
+  background: #f7f8fc;
+  border-radius: 10px;
+  padding: 10px 12px 12px;
+  min-width: 0;
+}
+.hb-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #8898aa;
+  margin-bottom: 8px;
+  min-height: 22px;
+}
+.hb-titulo span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.hb-rango {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.hb-a {
+  font-size: 0.8rem;
+  color: #8898aa;
+}
+.hb-cuerpo .form-control {
+  height: 38px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  padding: 0 10px;
+  min-width: 0;
+}
+.hb-corrido {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #525f7f;
+}
+.hb-min {
+  position: relative;
+}
+.hb-min .form-control {
+  padding-right: 40px;
+}
+.hb-min small {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8898aa;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+/* Interruptor chico dentro del título de colación */
+.hb-titulo .custom-switch {
+  margin: 0;
+  min-height: 0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.hb-titulo .custom-control-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #525f7f;
+  padding-top: 1px;
+}
+
+@media (max-width: 767.98px) {
+  .hb-cab {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+  .hb-nombre {
+    min-width: 0;
+  }
+  .hb-resumen {
+    order: 3;
+    flex-basis: 100%;
+    white-space: normal;
+    padding-left: 2.6rem;
+    margin-top: -4px;
+  }
+  .hb-bloques {
+    margin-left: auto;
+  }
+  .hb-cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 0 14px 14px;
+  }
+}

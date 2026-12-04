@@ -10,6 +10,7 @@ import { useUsuario } from "context/usuariosContext";
 import { useHorario } from "context/HorarioContext";
 import { useAuth } from "context/AuthContext";
 import ModalBloquesAncla from "./ModalBloquesAncla";
+import "./wizardBarberos.css";
 
 const diasSemana = [
   { nombre: "Lunes", valor: 1 },
@@ -216,93 +217,92 @@ const GestionHorariosBase = () => {
                       const data = horarios[dia.valor];
                       const estaActivo = data?.activo || false;
                       const tieneAnclas = data?.horasAncla?.length > 0;
+                      const tomaColacion = !data.sinColacion;
+                      const resumen = !estaActivo
+                        ? "No atiende"
+                        : `${data.horaInicio || "--:--"} a ${data.horaFin || "--:--"} · ${
+                            tomaColacion ? `colación ${data.colacionInicio} a ${data.colacionFin}` : "sin colación"
+                          }`;
 
                       return (
-                        <Card key={dia.valor} className="mb-3 border-0 shadow-sm">
-                          <CardBody className="p-3">
-                            <Row className="align-items-center">
+                        <div key={dia.valor} className={`hb-dia ${estaActivo ? "on" : "off"}`}>
+                          <div className="hb-cab">
+                            <CustomInput
+                              type="switch"
+                              id={`switch-${dia.valor}`}
+                              checked={estaActivo}
+                              onChange={(e) => handleChange(dia.valor, "activo", e.target.checked)}
+                            />
+                            <span className="hb-nombre">{dia.nombre}</span>
+                            <span className="hb-resumen">{resumen}</span>
+                            {usaHorasAncla && estaActivo && (
+                              <button
+                                type="button"
+                                className={`hb-bloques ${tieneAnclas ? "lleno" : ""}`}
+                                onClick={() => abrirModalAncla(dia.valor, dia.nombre)}
+                              >
+                                <Anchor size={13} />
+                                {tieneAnclas ? `${data.horasAncla.length} bloques` : "Configurar bloques"}
+                              </button>
+                            )}
+                          </div>
 
-                              {/* Nombre día + toggle */}
-                              <Col xs="12" lg="2" className="mb-3 mb-lg-0">
-                                <div className="d-flex align-items-center">
+                          {estaActivo && (
+                            <div className="hb-cuerpo">
+                              <div className="hb-grupo">
+                                <div className="hb-titulo">
+                                  <span>
+                                    <Clock size={12} /> Jornada
+                                  </span>
+                                </div>
+                                <div className="hb-rango">
+                                  <Input type="time" aria-label={`Apertura ${dia.nombre}`} value={data.horaInicio}
+                                    onChange={(e) => handleChange(dia.valor, "horaInicio", e.target.value)} />
+                                  <span className="hb-a">a</span>
+                                  <Input type="time" aria-label={`Cierre ${dia.nombre}`} value={data.horaFin}
+                                    onChange={(e) => handleChange(dia.valor, "horaFin", e.target.value)} />
+                                </div>
+                              </div>
+
+                              <div className="hb-grupo">
+                                <div className="hb-titulo">
+                                  <span>
+                                    <Coffee size={12} /> Colación
+                                  </span>
                                   <CustomInput
                                     type="switch"
-                                    id={`switch-${dia.valor}`}
-                                    checked={estaActivo}
-                                    onChange={(e) => handleChange(dia.valor, "activo", e.target.checked)}
-                                    className="mr-2"
+                                    id={`colacion-${dia.valor}`}
+                                    label={tomaColacion ? "Toma colación" : "Sin colación"}
+                                    checked={tomaColacion}
+                                    onChange={(e) => handleChange(dia.valor, "sinColacion", !e.target.checked)}
                                   />
-                                  <h4 className="mb-0 text-primary font-weight-bold">{dia.nombre}</h4>
                                 </div>
-                              </Col>
-
-                              {/* Campos horario */}
-                              <Col xs="12" lg="10">
-                                <Row className="form-row align-items-end">
-                                  <Col xs="6" md="2">
-                                    <label className="text-xs font-weight-bold text-uppercase">Apertura</label>
-                                    <Input type="time" disabled={!estaActivo} value={data.horaInicio}
-                                      onChange={(e) => handleChange(dia.valor, "horaInicio", e.target.value)} />
-                                  </Col>
-                                  <Col xs="6" md="2">
-                                    <label className="text-xs font-weight-bold text-uppercase">Cierre</label>
-                                    <Input type="time" disabled={!estaActivo} value={data.horaFin}
-                                      onChange={(e) => handleChange(dia.valor, "horaFin", e.target.value)} />
-                                  </Col>
-                                  <Col xs="6" md="2">
-                                    <label className="text-xs font-weight-bold text-uppercase">
-                                      <Coffee size={10} /> Colación In.
-                                    </label>
-                                    <Input type="time" disabled={!estaActivo || data.sinColacion} value={data.colacionInicio}
+                                {tomaColacion ? (
+                                  <div className="hb-rango">
+                                    <Input type="time" aria-label={`Inicio colación ${dia.nombre}`} value={data.colacionInicio}
                                       onChange={(e) => handleChange(dia.valor, "colacionInicio", e.target.value)} />
-                                    <CustomInput
-                                      type="checkbox"
-                                      id={`sin-colacion-${dia.valor}`}
-                                      label="Sin colación"
-                                      disabled={!estaActivo}
-                                      checked={!!data.sinColacion}
-                                      onChange={(e) => handleChange(dia.valor, "sinColacion", e.target.checked)}
-                                      className="mt-1 small"
-                                    />
-                                  </Col>
-                                  <Col xs="6" md="2">
-                                    <label className="text-xs font-weight-bold text-uppercase">
-                                      <Coffee size={10} /> Colación Fin
-                                    </label>
-                                    <Input type="time" disabled={!estaActivo || data.sinColacion} value={data.colacionFin}
+                                    <span className="hb-a">a</span>
+                                    <Input type="time" aria-label={`Fin colación ${dia.nombre}`} value={data.colacionFin}
                                       onChange={(e) => handleChange(dia.valor, "colacionFin", e.target.value)} />
-                                  </Col>
-                                  <Col xs="6" md="2">
-                                    <label className="text-xs font-weight-bold text-uppercase text-primary">
-                                      Intervalo (min)
-                                    </label>
-                                    <Input type="number" disabled={!estaActivo} value={data.duracionBloque}
-                                      onChange={(e) => handleChange(dia.valor, "duracionBloque", e.target.value)} />
-                                  </Col>
+                                  </div>
+                                ) : (
+                                  <div className="hb-corrido">Atiende de corrido, sin pausa.</div>
+                                )}
+                              </div>
 
-                                  {/* Botón bloques — solo si usa anclas y día activo */}
-                                  {usaHorasAncla && estaActivo && (
-                                    <Col xs="6" md="2">
-                                      <label className="text-xs font-weight-bold text-uppercase text-primary d-block">
-                                        Bloques
-                                      </label>
-                                      <Button
-                                        color={tieneAnclas ? "primary" : "secondary"}
-                                        size="sm"
-                                        outline={!tieneAnclas}
-                                        onClick={() => abrirModalAncla(dia.valor, dia.nombre)}
-                                        style={{ whiteSpace: "nowrap" }}
-                                      >
-                                        <Anchor size={13} className="mr-1" />
-                                        {tieneAnclas ? `${data.horasAncla.length} bloques` : "Configurar"}
-                                      </Button>
-                                    </Col>
-                                  )}
-                                </Row>
-                              </Col>
-                            </Row>
-                          </CardBody>
-                        </Card>
+                              <div className="hb-grupo hb-int">
+                                <div className="hb-titulo">
+                                  <span>Intervalo</span>
+                                </div>
+                                <div className="hb-min">
+                                  <Input type="number" min="5" step="5" aria-label={`Intervalo ${dia.nombre}`} value={data.duracionBloque}
+                                    onChange={(e) => handleChange(dia.valor, "duracionBloque", e.target.value)} />
+                                  <small>min</small>
+                                </div>
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       );
                     })}
 
