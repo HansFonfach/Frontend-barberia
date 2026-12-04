@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import CampoCumpleCliente, { cumpleParaEnviar } from "components/reservasMesa/CampoCumpleCliente";
 import InputTelefono from "components/InputTelefono";
 import {
   Button,
@@ -33,6 +34,7 @@ const VACIO = {
   cumpleanos: { es: false, festejado: "", detalle: "" },
   comentarios: "",
   aceptaPromociones: false,
+  cumpleCliente: { dia: "", mes: "" },
 };
 
 const desdeReserva = (r) => ({
@@ -130,7 +132,15 @@ const FormReservaMesa = ({ isOpen, toggle, reserva = null, fechaInicial, onGuard
       origen: form.origen,
       cumpleanos: form.cumpleanos,
       comentarios: form.comentarios,
-      ...(editando ? {} : { claveIdempotencia: clave, aceptaPromociones: form.aceptaPromociones }),
+      ...(editando
+        ? {}
+        : {
+            claveIdempotencia: clave,
+            aceptaPromociones: form.aceptaPromociones,
+            ...(form.aceptaPromociones && cumpleParaEnviar(form.cumpleCliente)
+              ? { cumpleCliente: cumpleParaEnviar(form.cumpleCliente) }
+              : {}),
+          }),
       ...extra,
     };
 
@@ -299,6 +309,15 @@ const FormReservaMesa = ({ isOpen, toggle, reserva = null, fechaInicial, onGuard
               El cliente acepta recibir promociones por correo
               <small className="d-block text-muted">Pregúntale antes de marcarlo. Necesita correo para recibirlas.</small>
             </label>
+            {form.aceptaPromociones && (
+              <CampoCumpleCliente
+                id="rm-cumple-cliente"
+                value={form.cumpleCliente}
+                onChange={(v) => set("cumpleCliente", v)}
+                texto="Cumpleaños del cliente (opcional)"
+                ayuda="Solo día y mes. Sirve para el saludo automático de cumpleaños."
+              />
+            )}
           </div>
         )}
 

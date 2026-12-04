@@ -8,6 +8,32 @@ import { Plus, Trash2, ArrowUp, ArrowDown } from "lucide-react";
 import EncabezadoReservasMesa from "components/reservasMesa/EncabezadoReservasMesa";
 import { useConfiguracionReservasMesa } from "hooks/useReservasMesa";
 import { DIAS_SEMANA, mensajeError } from "utils/reservasMesa";
+import { postPruebaCumpleanosMesa, postPruebaResumenMensualMesa } from "api/reservasMesa";
+import { useEmpresa } from "context/EmpresaContext";
+
+const MENSAJE_CUMPLE_SUGERIDO =
+  "¡Se acerca tu cumpleaños! 🎉 Celébralo con nosotros: reserva tu mesa y te esperamos con una sorpresa.";
+
+/** Pide un correo y manda la prueba con la función dada. */
+const enviarPrueba = async (titulo, correoSugerido, enviar) => {
+  const r = await Swal.fire({
+    title: titulo,
+    input: "email",
+    inputLabel: "¿A qué correo?",
+    inputValue: correoSugerido || "",
+    showCancelButton: true,
+    confirmButtonText: "Enviar prueba",
+    cancelButtonText: "Volver",
+    validationMessage: "Ingresa un correo válido",
+  });
+  if (!r.isConfirmed) return;
+  try {
+    const { data } = await enviar(r.value);
+    Swal.fire({ icon: "success", title: data.message, timer: 2400, showConfirmButton: false });
+  } catch (e) {
+    Swal.fire("No se pudo", mensajeError(e), "error");
+  }
+};
 
 // Lunes primero, domingo al final
 const ORDEN_DIAS = [1, 2, 3, 4, 5, 6, 0];
@@ -75,7 +101,7 @@ const SECCIONES = {
   },
   web: {
     titulo: "Reservas web y avisos",
-    subtitulo: "Página pública de reservas, cancelación por link y recordatorios por correo",
+    subtitulo: "Página pública de reservas, recordatorios, cumpleaños automáticos y resumen del mes",
   },
   permisos: {
     titulo: "Permisos del equipo",
@@ -90,6 +116,7 @@ const ConfiguracionReservasMesa = ({ seccion }) => {
     subtitulo: "Sectores, horarios, reglas, página web y permisos",
   };
   const { slug } = useParams();
+  const { empresa } = useEmpresa() || {};
   const { configuracion, cargando, error, guardar } = useConfiguracionReservasMesa();
   const [form, setForm] = useState(null);
   const [guardando, setGuardando] = useState(false);
@@ -497,6 +524,127 @@ const ConfiguracionReservasMesa = ({ seccion }) => {
                   </small>
                 </FormGroup>
               )}
+            </Seccion>
+            )}
+
+            {ver("web") && (
+            <Seccion
+              titulo="Cumpleaños automáticos"
+              ayuda="Un correo de saludo antes del cumpleaños, solo a clientes que dejaron su fecha y aceptaron promociones."
+            >
+              <Interruptor
+                id="cumple-auto"
+                checked={form.cumpleanosAuto?.activo}
+                onChange={(v) => {
+                  setAnidado("cumpleanosAuto", "activo", v);
+                  if (v && !form.cumpleanosAuto?.mensaje) setAnidado("cumpleanosAuto", "mensaje", MENSAJE_CUMPLE_SUGERIDO);
+                }}
+              >
+                Enviar saludo de cumpleaños
+              </Interruptor>
+              {form.cumpleanosAuto?.activo && (
+                <>
+                  <Row>
+                    <Col md="4">
+                      <FormGroup>
+                        <Label>Días antes del cumpleaños</Label>
+                        <Input
+                          type="number"
+                          min="0"
+                          max="60"
+                          value={numero(form.cumpleanosAuto?.diasAntes ?? 15)}
+                          onChange={(e) => setAnidado("cumpleanosAuto", "diasAntes", aNumero(e.target.value))}
+                        />
+                        <small className="text-muted">Así alcanzan a reservar para celebrarlo.</small>
+                      </FormGroup>
+                    </Col>
+                    <Col md="8">
+                      <FormGroup>
+                        <Label>Asunto del correo</Label>
+                        <Input
+                          maxLength={120}
+                          placeholder="🎂 ¡Se acerca tu cumpleaños!"
+                          value={form.cumpleanosAuto?.asunto || ""}
+                          onChange={(e) => setAnidado("cumpleanosAuto", "asunto", e.target.value)}
+                        />
+                      </FormGroup>
+                    </Col>
+                  </Row>
+                  <FormGroup>
+                    <Label>Mensaje</Label>
+                    <Input
+                      type="textarea"
+                      rows={3}
+                      maxLength={1000}
+                      value={form.cumpleanosAuto?.mensaje || ""}
+                      onChange={(e) => setAnidado("cumpleanosAuto", "mensaje", e.target.value)}
+                    />
+                    <small className="text-muted">
+                      Ej: el beneficio que le das (una ronda, un postre, un descuento). El correo incluye el botón para reservar
+                      y el link para darse de baja.
+                    </small>
+                  </FormGroup>
+                  <Button
+                    type="button"
+                    size="sm"
+                    color="secondary"
+                    outline
+                    className="m-0"
+                    onClick={() =>
+                      enviarPrueba("Enviarme el saludo de prueba", empresa?.correo, (email) =>
+                        postPruebaCumpleanosMesa({
+                          email,
+                          asunto: form.cumpleanosAuto?.asunto || "",
+                          mensaje: form.cumpleanosAuto?.mensaje || "",
+                        }),
+                      )
+                    }
+                  >
+                    Enviarme una prueba
+                  </Button>
+                </>
+              )}
+              <small className="text-muted d-block mt-3">
+                Los clientes dejan su cumpleaños (día y mes) al reservar, junto a la casilla de promociones.
+              </small>
+            </Seccion>
+            )}
+
+            {ver("web") && (
+            <Seccion titulo="Resumen del mes" ayuda="El día 1 de cada mes te llega un correo con cómo le fue a tus reservas el mes anterior.">
+              <Interruptor
+                id="resumen-mes"
+                checked={form.resumenMensual?.activo !== false}
+                onChange={(v) => setAnidado("resumenMensual", "activo", v)}
+              >
+                Recibir el resumen del mes
+              </Interruptor>
+              {form.resumenMensual?.activo !== false && (
+                <FormGroup>
+                  <Label>Correo que lo recibe</Label>
+                  <Input
+                    type="email"
+                    placeholder={empresa?.correo ? `${empresa.correo} (el del negocio)` : "correo@negocio.cl"}
+                    value={form.resumenMensual?.correo || ""}
+                    onChange={(e) => setAnidado("resumenMensual", "correo", e.target.value)}
+                  />
+                  <small className="text-muted">Si lo dejas vacío, llega al correo del negocio.</small>
+                </FormGroup>
+              )}
+              <Button
+                type="button"
+                size="sm"
+                color="secondary"
+                outline
+                className="m-0"
+                onClick={() =>
+                  enviarPrueba("Enviarme el resumen del mes pasado", form.resumenMensual?.correo || empresa?.correo, (email) =>
+                    postPruebaResumenMensualMesa({ email }),
+                  )
+                }
+              >
+                Ver un ejemplo con el mes pasado
+              </Button>
             </Seccion>
             )}
 

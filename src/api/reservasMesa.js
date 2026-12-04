@@ -52,6 +52,9 @@ export const patchPromocionesClienteMesa = (telefono, acepta) =>
 export const getCampanasMesa = () => axiosPrivate.get(`${BASE}/campanas`);
 export const postCampanaMesa = (data) => axiosPrivate.post(`${BASE}/campanas`, data);
 export const postPruebaCampanaMesa = (data) => axiosPrivate.post(`${BASE}/campanas/prueba`, data);
+// Cumpleaños automáticos y resumen del mes: correos de prueba
+export const postPruebaCumpleanosMesa = (data) => axiosPrivate.post(`${BASE}/cumpleanos/prueba`, data);
+export const postPruebaResumenMensualMesa = (data) => axiosPrivate.post(`${BASE}/resumen-mensual/prueba`, data);
 
 /* ── Baja de promociones (público) ── */
 export const getBajaPromociones = (token) =>

@@ -8,6 +8,7 @@ import { useEmpresa } from "context/EmpresaContext";
 import { construirTema } from "utils/temaEmpresa";
 import { cargarFuentesRestaurante, marcaDe } from "utils/marcasRestaurante";
 import SelectorHoraSector from "components/reservasMesa/SelectorHoraSector";
+import CampoCumpleCliente, { cumpleParaEnviar } from "components/reservasMesa/CampoCumpleCliente";
 import {
   getInfoReservaMesaPublica,
   getDisponibilidadMesaPublica,
@@ -179,6 +180,7 @@ const ReservarMesa = () => {
   const [datos, setDatos] = useState({ nombre: "", telefono: "", email: "", comentarios: "", sitioWeb: "" });
   const [cumple, setCumple] = useState({ es: false, festejado: "", detalle: "" });
   const [promos, setPromos] = useState(false);
+  const [cumpleCliente, setCumpleCliente] = useState({ dia: "", mes: "" });
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
   const [alternativas, setAlternativas] = useState([]);
@@ -302,6 +304,8 @@ const ReservarMesa = () => {
         comentarios: datos.comentarios,
         cumpleanos: cumple,
         aceptaPromociones: promos,
+        // Cumpleaños (día y mes) solo si aceptó promociones: es para el saludo automático
+        ...(promos && cumpleParaEnviar(cumpleCliente) ? { cumpleCliente: cumpleParaEnviar(cumpleCliente) } : {}),
         claveIdempotencia: clave,
         sitioWeb: datos.sitioWeb,
       });
@@ -919,6 +923,16 @@ const ReservarMesa = () => {
               <small className="d-block text-muted">Opcional. Puedes darte de baja cuando quieras desde el mismo correo.</small>
             </label>
           </div>
+          {promos && (
+            <div className="mb-3" style={{ paddingLeft: "1.75rem" }}>
+              <CampoCumpleCliente
+                id="pub-cumple"
+                value={cumpleCliente}
+                onChange={setCumpleCliente}
+                ayuda="Para enviarte una sorpresa antes de tu cumpleaños. Solo día y mes."
+              />
+            </div>
+          )}
 
           {/* Campo trampa para bots: invisible para personas */}
           <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
