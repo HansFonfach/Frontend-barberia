@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useContext } from "react";
+import ConSucursal from "components/sucursales/ConSucursal";
 import { celularCompleto } from "utils/telefono";
 import InputTelefono from "components/InputTelefono";
 import {
@@ -609,4 +610,11 @@ const ReservarHoraInvitado = () => {
   );
 };
 
-export default ReservarHoraInvitado;
+// Módulo "sucursales": si el negocio atiende en varias, primero se elige dónde
+const ReservarHoraInvitadoConSucursal = () => (
+  <ConSucursal>
+    <ReservarHoraInvitado />
+  </ConSucursal>
+);
+
+export default ReservarHoraInvitadoConSucursal;

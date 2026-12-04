@@ -31,10 +31,13 @@ const ReagendarModal = ({
 
     try {
       setLoadingHoras(true);
+      // Con sucursales, la reserva se reagenda dentro de su misma sucursal
+      const sucursalReserva = reservaSeleccionada?.sucursal?._id || reservaSeleccionada?.sucursal;
       const response = await getHorasDisponiblesBarbero(
         barberoId,
         fecha,
         servicioId,
+        { sucursalId: sucursalReserva || "principal" },
       );
 
       setHorasDisponibles(response?.horas || []);

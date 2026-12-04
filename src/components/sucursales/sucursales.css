@@ -1,0 +1,178 @@
+/* Elegir sucursal al reservar (ConSucursal.jsx) — prefijo sc- */
+.sc-cargando {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sc-elegir {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f6f7fb 0%, #fff 60%);
+  display: flex;
+  justify-content: center;
+  padding: 72px 16px 48px;
+}
+.sc-elegir.panel {
+  min-height: 0;
+  background: none;
+  padding: 8px 0 24px;
+}
+.sc-elegir-in {
+  width: 100%;
+  max-width: 560px;
+}
+.sc-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+  font-weight: 700;
+  color: #111827;
+}
+.sc-marca img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.1);
+}
+.sc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-color);
+}
+.sc-elegir h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin: 6px 0 6px;
+}
+.sc-elegir p {
+  color: #6b7280;
+  margin-bottom: 22px;
+}
+.sc-lista {
+  display: grid;
+  gap: 12px;
+}
+.sc-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.sc-tarjeta:hover,
+.sc-tarjeta:focus-visible {
+  border-color: var(--sc-color);
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
+  transform: translateY(-1px);
+  outline: none;
+}
+.sc-ico {
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sc-color);
+  background: color-mix(in srgb, var(--sc-color) 12%, #fff);
+}
+.sc-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sc-txt b {
+  font-size: 1rem;
+  color: #111827;
+}
+.sc-txt small {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+.sc-txt .sc-ind {
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+.sc-flecha {
+  color: #9ca3af;
+  flex: 0 0 auto;
+}
+
+/* Barra de la sucursal elegida, arriba del flujo */
+.sc-barra {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.88rem;
+  color: #374151;
+}
+.sc-barra.panel {
+  position: static;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.sc-barra-txt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.sc-barra-txt svg {
+  color: var(--sc-color);
+  flex: 0 0 auto;
+}
+.sc-barra-txt small {
+  color: #6b7280;
+}
+.sc-barra-acc {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.sc-barra-acc a,
+.sc-barra-acc button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sc-color);
+  cursor: pointer;
+}
+@media (max-width: 575.98px) {
+  .sc-elegir {
+    padding-top: 40px;
+  }
+  .sc-elegir h2 {
+    font-size: 1.4rem;
+  }
+}

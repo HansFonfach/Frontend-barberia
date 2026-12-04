@@ -35,9 +35,9 @@ export const useHorario = () => {
 };
 
 export const HorarioProvider = ({ children }) => {
-  const getHorasDisponiblesBarbero = async (barberoId, fecha, servicioId) => {
+  const getHorasDisponiblesBarbero = async (barberoId, fecha, servicioId, opciones) => {
     try {
-      const result = await getHorasDisponibles(barberoId, fecha, servicioId);
+      const result = await getHorasDisponibles(barberoId, fecha, servicioId, opciones);
 
       return result; // objeto completo del backend
     } catch (err) {

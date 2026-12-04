@@ -15,6 +15,7 @@ import { clienteRoutes, barberoRoutes } from "./../routes";
 import { useEmpresa } from "context/EmpresaContext";
 import { filtrarRutasPermitidas } from "utils/filtrarRutas.js";
 import { filtrarRutasMenu } from "utils/filtrarRutas.js";
+import AsistenteInicio from "components/asistente/AsistenteInicio";
 
 
 const AdminLayout = (props) => {
@@ -70,6 +71,9 @@ const AdminLayout = (props) => {
 
       <div className="main-content" ref={mainContent}>
         <AdminNavbar {...props} brandText={empresa.nombre} />
+
+        {/* Asistente de configuración inicial (solo admin de negocios nuevos) */}
+        {user?.esAdmin && <AsistenteInicio />}
 
         <Routes>
           {rutasPermitidas.flatMap((r, idx) =>

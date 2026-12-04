@@ -1,5 +1,6 @@
 import { axiosPrivate } from "./axiosPrivate";
 import { axiosPublic } from "./axiosPublic";
+import { sucursalIdReserva } from "utils/sucursalReserva";
 
 export const getReservasByUserId = (id) => {
   return axiosPrivate.get(`/reservas/${id}`); // usar GET para obtener datos
@@ -21,6 +22,8 @@ export const reservarHora = async (
     cliente: usuario,
     // Solo viaja si el cliente escribió un código (el backend lo valida)
     ...(codigoDescuento ? { codigoDescuento } : {}),
+    // Módulo "sucursales": la elegida en el primer paso (si hay)
+    ...(sucursalIdReserva() ? { sucursal: sucursalIdReserva() } : {}),
   });
 };
 

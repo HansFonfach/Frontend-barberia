@@ -10,6 +10,7 @@ import { useUsuario } from "context/usuariosContext";
 import { useHorario } from "context/HorarioContext";
 import { useAuth } from "context/AuthContext";
 import ModalBloquesAncla from "./ModalBloquesAncla";
+import { getSucursales } from "api/sucursales";
 import "./wizardBarberos.css";
 
 const diasSemana = [
@@ -30,6 +31,7 @@ const horarioInicial = diasSemana.reduce((acc, dia) => {
     colacionInicio: "14:00",
     colacionFin: "15:00",
     sinColacion: false,
+    sucursal: "", // módulo "sucursales": "" = principal
     duracionBloque: 60,
     horasAncla: [],
   };
@@ -51,6 +53,16 @@ const GestionHorariosBase = () => {
   const { user } = useAuth();
 
   const usaHorasAncla = user?.empresa?.configuracion?.usaHorasAncla === true;
+
+  // Módulo "sucursales": en qué sucursal atiende cada día (si el negocio las usa)
+  const [sucursales, setSucursales] = useState([]);
+  useEffect(() => {
+    getSucursales()
+      .then(({ data }) => setSucursales(data.sucursales || []))
+      .catch(() => setSucursales([])); // sin el módulo responde 403: no se muestra nada
+  }, []);
+  const usaSucursales = sucursales.some((s) => s.activa);
+  const principal = sucursales.find((s) => s.principal);
 
   const handleChange = (dia, campo, valor) => {
     setHorarios((prev) => ({ ...prev, [dia]: { ...prev[dia], [campo]: valor } }));
@@ -123,6 +135,7 @@ const GestionHorariosBase = () => {
             colacionFin: config.sinColacion ? null : config.colacionFin || null,
             duracionBloque: Number(config.duracionBloque),
             ...(usaHorasAncla && { horasAncla: config.horasAncla }),
+            ...(usaSucursales && { sucursal: config.sucursal || null }),
           });
         } else if (diasOriginales.includes(diaNum)) {
           await eliminarHorarioDia(barberoSeleccionado, diaNum);
@@ -152,6 +165,7 @@ const GestionHorariosBase = () => {
             colacionFin: h.colacionFin || "15:00",
             // Sin colación: vacía o de largo cero (ej. 14:00 a 14:00)
             sinColacion: !h.colacionInicio || !h.colacionFin || h.colacionFin <= h.colacionInicio,
+            sucursal: h.sucursal || "",
             duracionBloque: h.duracionBloque,
             horasAncla: (h.horasAncla || []).map((a) => {
               if (typeof a === "string") return { hora: a, serviciosPermitidos: [] };
@@ -235,6 +249,25 @@ const GestionHorariosBase = () => {
                             />
                             <span className="hb-nombre">{dia.nombre}</span>
                             <span className="hb-resumen">{resumen}</span>
+                            {usaSucursales && estaActivo && (
+                              <Input
+                                type="select"
+                                bsSize="sm"
+                                className="hb-suc"
+                                aria-label={`Sucursal del ${dia.nombre}`}
+                                value={data.sucursal && data.sucursal !== principal?._id ? data.sucursal : ""}
+                                onChange={(e) => handleChange(dia.valor, "sucursal", e.target.value)}
+                              >
+                                <option value="">{principal ? `${principal.nombre} (principal)` : "Sucursal principal"}</option>
+                                {sucursales
+                                  .filter((s) => !s.principal && (s.activa || s._id === data.sucursal))
+                                  .map((s) => (
+                                    <option key={s._id} value={s._id}>
+                                      {s.nombre}{s.activa ? "" : " (desactivada)"}
+                                    </option>
+                                  ))}
+                              </Input>
+                            )}
                             {usaHorasAncla && estaActivo && (
                               <button
                                 type="button"

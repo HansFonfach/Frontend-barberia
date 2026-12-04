@@ -20,3 +20,7 @@ export const postLogoEmpresa = (empresaId, formData) =>
 
 export const postFotoPerfilEmpresa = (empresaId, formData) =>
   axiosPrivate.post(`/empresa/${empresaId}/foto-perfil`, formData, {});
+
+// Asistente de primer ingreso del panel (solo admin)
+export const getOnboarding = () => axiosPrivate.get("/empresa/onboarding");
+export const patchOnboarding = (accion) => axiosPrivate.patch("/empresa/onboarding", { accion });

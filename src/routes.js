@@ -35,6 +35,8 @@ import GestionCanjes from "views/admin/pages/GestionCanjes";
 import AsignarServiciosBarberos from "views/admin/pages/AsignarServiciosBarberos";
 import Landing from "views/pages/Landing";
 import ReservarHoraInvitado from "views/invitados/pages/ReservaInvitado";
+import GestionSucursales from "views/admin/pages/sucursales/GestionSucursales";
+import JornadasProfesional from "views/admin/pages/sucursales/JornadasProfesional";
 import CancelarInvitado from "views/invitados/pages/CancelarInvitado";
 import VerificarCuenta from "views/publico/VerificarCuenta";
 import ConfiguracionEmpresa from "views/admin/ConfiguracionEmpresa";
@@ -102,6 +104,7 @@ import {
   Package,
   Building2,
   Trophy,
+  MapPin,
 } from "lucide-react";
 
 const ICONO_COLOR = {
@@ -831,6 +834,38 @@ export const barberoRoutes = [
         icon: "fas fa-umbrella-beach text-success",
         component: <GestionVacaciones />,
         layout: "/admin",
+      },
+    ],
+  },
+
+  {
+    // submenu: Sucursales (módulo "sucursales": un negocio que atiende en
+    // varios lugares; el límite de sucursales lo define el superadmin)
+    path: "/sucursales-menu",
+    name: "Sucursales",
+    icon: iconoSidebar(MapPin, "purple"),
+    layout: "/admin",
+    section: "gestion",
+    soloAdmin: true,
+    requiereModulo: "sucursales",
+    children: [
+      {
+        path: "/sucursales",
+        name: "Mis sucursales",
+        icon: "fas fa-map-marker-alt text-primary",
+        component: <GestionSucursales />,
+        layout: "/admin",
+        soloAdmin: true,
+        requiereModulo: "sucursales",
+      },
+      {
+        path: "/jornadas-sucursal",
+        name: "Jornadas por fecha",
+        icon: "fas fa-calendar-day text-info",
+        component: <JornadasProfesional />,
+        layout: "/admin",
+        soloAdmin: true,
+        requiereModulo: "sucursales",
       },
     ],
   },

@@ -1,5 +1,6 @@
 // src/views/admin/pages/ReservarHoraBarbero.jsx
 import React from "react";
+import ConSucursal from "components/sucursales/ConSucursal";
 import InputTelefono from "components/InputTelefono";
 import {
   Container,
@@ -450,4 +451,11 @@ const ReservarHoraBarbero = () => {
   );
 };
 
-export default ReservarHoraBarbero;
+// Módulo "sucursales": si el negocio atiende en varias, primero se elige dónde
+const ReservarHoraBarberoConSucursal = () => (
+  <ConSucursal modo="panel">
+    <ReservarHoraBarbero />
+  </ConSucursal>
+);
+
+export default ReservarHoraBarberoConSucursal;

@@ -73,6 +73,17 @@
   color: #fff;
 }
 
+/* Sucursal del día (módulo "sucursales") */
+.hb-suc {
+  width: auto;
+  max-width: 220px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5e72e4;
+  border-color: #dfe3ff;
+}
+
 /* Cuerpo: jornada · colación · intervalo */
 .hb-cuerpo {
   display: grid;
@@ -174,6 +185,12 @@
   }
   .hb-bloques {
     margin-left: auto;
+  }
+  .hb-suc {
+    order: 4;
+    max-width: none;
+    flex: 1 1 100%;
+    margin-left: 2.6rem;
   }
   .hb-cuerpo {
     grid-template-columns: minmax(0, 1fr);

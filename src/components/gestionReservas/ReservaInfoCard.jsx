@@ -38,6 +38,12 @@ const ReservaInfoCard = ({
           {reservaSeleccionada.servicio?.nombre}
         </p>
 
+        {reservaSeleccionada.sucursalSnapshot?.nombre && (
+          <p>
+            <strong>Sucursal:</strong> {reservaSeleccionada.sucursalSnapshot.nombre}
+          </p>
+        )}
+
         <p>
           <strong>Fecha:</strong>{" "}
           {new Date(

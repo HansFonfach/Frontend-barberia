@@ -175,6 +175,14 @@ const ReservaCardMobile = ({
                 </small>
               </div>
 
+              {/* Módulo "sucursales": dónde es la atención */}
+              {reserva.sucursalSnapshot?.nombre && (
+                <div className="d-flex justify-content-between mb-1">
+                  <small className="text-muted">Sucursal</small>
+                  <small className="font-weight-bold">{reserva.sucursalSnapshot.nombre}</small>
+                </div>
+              )}
+
               <div className="d-flex justify-content-between mb-1">
                 <small className="text-muted">Hora</small>
                 <small className="font-weight-bold">

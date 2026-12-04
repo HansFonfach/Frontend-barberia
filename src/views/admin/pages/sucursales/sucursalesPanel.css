@@ -1,0 +1,340 @@
+/* Panel de sucursales y jornadas por fecha — prefijo sp- */
+.sp-card {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(50, 50, 93, 0.05);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.sp-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.sp-cab h3 {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: #32325d;
+}
+.sp-cab p {
+  margin: 0;
+  color: #8898aa;
+  font-size: 0.88rem;
+  max-width: 620px;
+}
+.sp-cab-acc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sp-cab .btn svg {
+  vertical-align: -3px;
+  margin-right: 4px;
+}
+.sp-cupo {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eef0ff;
+  color: #5e72e4;
+}
+.sp-cupo.lleno {
+  background: #fff4e5;
+  color: #c25e00;
+}
+.sp-sel-prof {
+  max-width: 260px;
+}
+
+.sp-vacio {
+  text-align: center;
+  padding: 44px 20px;
+  color: #8898aa;
+}
+.sp-vacio svg {
+  color: #5e72e4;
+  margin-bottom: 10px;
+}
+.sp-vacio h4 {
+  color: #32325d;
+  font-weight: 700;
+}
+
+/* Tarjetas de sucursal */
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+.sp-suc {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sp-suc.off {
+  background: #fafbfc;
+  opacity: 0.85;
+}
+.sp-suc-cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.sp-suc-cab h4 {
+  margin: 0;
+  font-weight: 700;
+  color: #32325d;
+  font-size: 1.05rem;
+}
+.sp-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.sp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.sp-badge.principal {
+  background: #fff7d6;
+  color: #9a6b00;
+}
+.sp-badge.off {
+  background: #f1f3f5;
+  color: #8898aa;
+}
+.sp-badge.suc {
+  background: #eef0ff;
+  color: #5e72e4;
+}
+.sp-datos {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: #525f7f;
+}
+.sp-datos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.sp-datos svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: #8898aa;
+}
+.sp-ind {
+  font-size: 0.8rem;
+  color: #8898aa;
+  margin: 2px 0 0;
+}
+.sp-reservas {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #525f7f;
+}
+.sp-link {
+  margin-top: 8px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5e72e4;
+  cursor: pointer;
+}
+.sp-acc {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sp-dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Jornadas */
+.sp-jor {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.sp-jor .sp-card {
+  margin: 0;
+}
+.sp-form h4,
+.sp-lista-jor h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #32325d;
+  margin-bottom: 8px;
+}
+.sp-lbl {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #8898aa;
+  margin: 14px 0 6px;
+}
+.sp-fila {
+  display: flex;
+  gap: 8px;
+}
+.sp-rango {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #8898aa;
+}
+.sp-col-tit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 6px;
+}
+.sp-col-tit .custom-switch {
+  margin: 0;
+}
+.sp-col-tit .custom-control-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #525f7f;
+}
+.sp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.sp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eef0ff;
+  color: #3f4fd1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 4px 6px 4px 10px;
+}
+.sp-chip button {
+  border: none;
+  background: rgba(63, 79, 209, 0.12);
+  color: inherit;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+.sp-ayuda {
+  display: block;
+  font-size: 0.78rem;
+  color: #8898aa;
+  margin-top: 6px;
+}
+.sp-mes {
+  margin-top: 10px;
+}
+.sp-mes-tit {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8898aa;
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f3f5;
+}
+.sp-jor-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f3f5;
+}
+.sp-jor-fila b {
+  color: #32325d;
+  font-size: 0.92rem;
+}
+.sp-jor-det {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #525f7f;
+}
+.sp-nota {
+  color: #8898aa;
+}
+.sp-borrar {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #f3c6cf;
+  background: #fff;
+  color: #f5365c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.sp-borrar:hover {
+  background: #fff0f3;
+}
+
+@media (max-width: 991.98px) {
+  .sp-jor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 575.98px) {
+  .sp-card {
+    padding: 16px;
+  }
+  .sp-dos {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .sp-sel-prof {
+    max-width: none;
+  }
+}

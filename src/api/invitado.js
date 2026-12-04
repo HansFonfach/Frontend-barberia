@@ -1,7 +1,10 @@
 import { axiosPublic } from "./axiosPublic";
+import { sucursalIdReserva } from "utils/sucursalReserva";
 
 export const postReservarHoraInvitado = (slug, payload) => {
-  return axiosPublic.post(`/reserva/invitado/${slug}`, payload);
+  // Módulo "sucursales": la elegida en el primer paso (si hay)
+  const sucursal = sucursalIdReserva();
+  return axiosPublic.post(`/reserva/invitado/${slug}`, sucursal ? { ...payload, sucursal } : payload);
 };
 
 export const postCancelarHoraInvitado = (token) => {

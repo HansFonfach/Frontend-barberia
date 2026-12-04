@@ -1,4 +1,5 @@
 import { axiosPrivate } from "./axiosPrivate";
+import { sucursalIdReserva } from "utils/sucursalReserva";
 import { axiosPublic } from "./axiosPublic";
 
 export const getServicios = () => {
@@ -17,13 +18,18 @@ export const postDeleteServicios = (id) => {
   return axiosPrivate.delete(`/servicios/${id}`);
 };
 
+// Con sucursales, solo los servicios de la sucursal elegida en la reserva
 export const getServiciosBarbero = (barberoId) => {
-  return axiosPublic.get(`/barberoServicio/barberos/${barberoId}/servicios`);
+  const sucursal = sucursalIdReserva();
+  return axiosPublic.get(`/barberoServicio/barberos/${barberoId}/servicios`, {
+    params: sucursal ? { sucursal } : {},
+  });
 };
 
 export const getServiciosPublicos = (slug, fecha = null) => {
+  const sucursal = sucursalIdReserva();
   return axiosPublic.get(`servicios/${slug}/serviciosPublicos`, {
-    params: fecha ? { fecha } : {},
+    params: { ...(fecha ? { fecha } : {}), ...(sucursal ? { sucursal } : {}) },
   });
 };
 

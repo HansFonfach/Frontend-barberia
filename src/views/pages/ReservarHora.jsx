@@ -1,5 +1,6 @@
 // src/views/admin/pages/ReservarHora.jsx
 import React, { useEffect } from "react";
+import ConSucursal from "components/sucursales/ConSucursal";
 import { Container, Card, CardBody } from "reactstrap";
 import { CalendarCheck, Scissors } from "lucide-react";
 import UserHeader from "components/Headers/UserHeader.js";
@@ -248,4 +249,11 @@ const ReservarHora = () => {
   );
 };
 
-export default ReservarHora;
+// Módulo "sucursales": si el negocio atiende en varias, primero se elige dónde
+const ReservarHoraConSucursal = () => (
+  <ConSucursal>
+    <ReservarHora />
+  </ConSucursal>
+);
+
+export default ReservarHoraConSucursal;

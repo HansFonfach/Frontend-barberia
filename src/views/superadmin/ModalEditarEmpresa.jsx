@@ -39,6 +39,7 @@ const ESTADOS = [
 ];
 
 const MODULOS = [
+  ["sucursales", "Sucursales", "Atiende en varias sucursales (el negocio las crea hasta el límite)"],
   ["canchas", "Canchas", "Arriendo de cancha completa o media por hora"],
   ["reservasMesas", "Reservas de mesa", "Restaurantes y bares"],
   ["clasesGrupales", "Clases grupales", "Clases con cupo y membresías"],
@@ -49,6 +50,7 @@ const MODULOS = [
   ["examenesLab", "Exámenes de laboratorio", "Salud"],
 ];
 const OPCIONES = [
+  ["asistenteInicio", "Asistente de inicio", "Mostrar el asistente de configuración al entrar al panel"],
   ["moduloProductos", "Venta de productos", "Inventario y ventas de productos"],
   ["permiteSuscripcion", "Suscripciones de clientes", "Planes mensuales para sus clientes"],
   ["directorioVisible", "Visible en el directorio", "Aparece en agendafonfach.cl/negocios"],
@@ -67,9 +69,11 @@ const formDesde = (e) => ({
   motivoSuspension: e.motivoSuspension || "",
   finPrueba: aDia(e.trial?.fin),
   cuotaMensual: e.cuotaMensual ?? 0,
+  limiteSucursales: e.limiteSucursales ?? 3,
   fechaPago: e.fechaPago ?? "",
   ultimoPago: aDia(e.ultimoPago),
   proximoPago: aDia(e.proximoPago),
+  asistenteInicio: !!e.onboarding?.pendiente,
   moduloProductos: !!e.moduloProductos,
   permiteSuscripcion: !!e.permiteSuscripcion,
   directorioVisible: e.directorioVisible !== false,
@@ -417,6 +421,20 @@ const ModalEditarEmpresa = ({ empresaId, onClose, onGuardado }) => {
                 <Interruptor key={k} titulo={t} detalle={d} activo={f.modulos[k]} onChange={(v) => setF((x) => ({ ...x, modulos: { ...x.modulos, [k]: v } }))} />
               ))}
             </div>
+            {f.modulos.sucursales && (
+              <div className="sae-mt">
+                <Campo etiqueta="Sucursales activas que puede tener" ayuda="Lo que incluye su plan. Para una más, súbelo acá.">
+                  <input
+                    className="sae-input"
+                    type="number"
+                    min={1}
+                    max={50}
+                    value={f.limiteSucursales}
+                    onChange={(e) => setF((x) => ({ ...x, limiteSucursales: e.target.value === "" ? "" : Number(e.target.value) }))}
+                  />
+                </Campo>
+              </div>
+            )}
             <span className="sae-etiqueta sae-mt">Opciones</span>
             <div className="sae-switches">
               {OPCIONES.map(([k, t, d]) => (

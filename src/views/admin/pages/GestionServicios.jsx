@@ -23,6 +23,7 @@ import { listarCategoriasPublico } from "api/categoria";
 
 import { Tag } from "lucide-react"; // 👈 agregar al import existente de lucide-react
 import ModalPromocionServicio from "components/servicios/ModalPromocionServicios";
+import { getSucursales } from "api/sucursales";
 
 const GestionServicios = () => {
   const [modal, setModal] = useState(false);
@@ -45,6 +46,15 @@ const GestionServicios = () => {
   const [eliminandoId, setEliminandoId] = useState(null);
 
   const { slug } = useParams();
+
+  // Módulo "sucursales": dónde se ofrece cada servicio y precio por sucursal
+  const [sucursales, setSucursales] = useState([]);
+  useEffect(() => {
+    getSucursales()
+      .then(({ data }) => setSucursales((data.sucursales || []).filter((s) => s.activa)))
+      .catch(() => setSucursales([])); // sin el módulo responde 403: no se muestra nada
+  }, []);
+  const usaSucursales = sucursales.length > 0;
 
   useEffect(() => {
     const cargarCategorias = async () => {
@@ -91,6 +101,11 @@ const GestionServicios = () => {
       // 👇 ESTE ES EL FIX CLAVE
       categoriaId: servicio.categoria || "",
       destacado: servicio.destacado || "",
+      // Sucursales: lista vacía = se ofrece en todas
+      sucursales: (servicio.sucursales || []).map(String),
+      preciosSucursal: Object.fromEntries(
+        (servicio.preciosSucursal || []).map((p) => [String(p.sucursal), String(p.precio)]),
+      ),
     });
 
     setModal(true);
@@ -118,6 +133,12 @@ const GestionServicios = () => {
           cuidados: form.cuidados?.trim() || "",
           categoriaId: form.categoriaId,
           destacado: form.destacado || "",
+          ...(usaSucursales && {
+            sucursales: form.sucursales || [],
+            preciosSucursal: Object.entries(form.preciosSucursal || {})
+              .filter(([, precio]) => precio !== "" && precio !== null && precio !== undefined)
+              .map(([sucursal, precio]) => ({ sucursal, precio: Number(precio) })),
+          }),
         });
       } else {
         await crearServicio(
@@ -425,6 +446,77 @@ const GestionServicios = () => {
                 ))}
               </Input>
             </FormGroup>
+            {editando && usaSucursales && (
+              <FormGroup>
+                <label>Dónde se ofrece</label>
+                <div className="custom-control custom-checkbox mb-2">
+                  <input
+                    type="checkbox"
+                    className="custom-control-input"
+                    id="serv-todas-suc"
+                    checked={!(form.sucursales || []).length}
+                    onChange={(e) =>
+                      setForm({ ...form, sucursales: e.target.checked ? [] : sucursales.map((s) => s._id) })
+                    }
+                  />
+                  <label className="custom-control-label" htmlFor="serv-todas-suc">
+                    En todas las sucursales
+                  </label>
+                </div>
+                {(form.sucursales || []).length > 0 && (
+                  <div className="pl-3 mb-2">
+                    {sucursales.map((s) => {
+                      const marcada = form.sucursales.includes(s._id);
+                      return (
+                        <div key={s._id} className="custom-control custom-checkbox mb-1">
+                          <input
+                            type="checkbox"
+                            className="custom-control-input"
+                            id={`serv-suc-${s._id}`}
+                            checked={marcada}
+                            onChange={() => {
+                              const lista = marcada
+                                ? form.sucursales.filter((id) => id !== s._id)
+                                : [...form.sucursales, s._id];
+                              // Desmarcar todas = vuelve a "en todas"
+                              setForm({ ...form, sucursales: lista });
+                            }}
+                          />
+                          <label className="custom-control-label" htmlFor={`serv-suc-${s._id}`}>
+                            {s.nombre}
+                          </label>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <label className="mt-2">Precio por sucursal (opcional)</label>
+                {sucursales
+                  .filter((s) => !(form.sucursales || []).length || form.sucursales.includes(s._id))
+                  .map((s) => (
+                    <div key={s._id} className="d-flex align-items-center mb-2" style={{ gap: 10 }}>
+                      <span style={{ flex: 1, fontSize: "0.88rem" }}>{s.nombre}</span>
+                      <Input
+                        type="number"
+                        min="0"
+                        style={{ maxWidth: 160 }}
+                        placeholder={form.precio ? `$${Number(form.precio).toLocaleString("es-CL")}` : "Precio general"}
+                        value={form.preciosSucursal?.[s._id] ?? ""}
+                        onChange={(e) =>
+                          setForm({
+                            ...form,
+                            preciosSucursal: { ...(form.preciosSucursal || {}), [s._id]: e.target.value },
+                          })
+                        }
+                      />
+                    </div>
+                  ))}
+                <small className="text-muted">
+                  Si dejas un precio vacío, en esa sucursal se cobra el precio general.
+                </small>
+              </FormGroup>
+            )}
             {editando && (
               <FormGroup>
                 <label>Destacar en la página pública</label>

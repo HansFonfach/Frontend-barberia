@@ -1,4 +1,5 @@
 import { axiosPrivate } from "./axiosPrivate";
+import { sucursalIdReserva } from "utils/sucursalReserva";
 import { axiosPublic } from "./axiosPublic";
 
 // Token de la sesión (si hay). Esta ruta es pública, pero si el cliente
@@ -14,15 +15,19 @@ const tokenSesion = () => {
   }
 };
 
-export const getHorasDisponibles = async (barberoId, fecha, servicioId) => {
+// opciones.sucursalId: sucursal a consultar (módulo "sucursales"). Si no
+// viene, se usa la elegida en el flujo de reserva abierto (si hay).
+export const getHorasDisponibles = async (barberoId, fecha, servicioId, opciones = {}) => {
   try {
     const token = tokenSesion();
+    const sucursalId = opciones.sucursalId || sucursalIdReserva();
     const res = await axiosPublic.get(
       `/horarios/barbero/${barberoId}/horas-disponibles`,
       {
         params: {
           fecha,
           servicioId,
+          ...(sucursalId ? { sucursalId } : {}),
         },
         ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}),
       },
