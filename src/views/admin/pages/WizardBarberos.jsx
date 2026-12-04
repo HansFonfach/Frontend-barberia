@@ -28,6 +28,7 @@ const horarioInicial = diasSemana.reduce((acc, dia) => {
     horaFin: "19:00",
     colacionInicio: "14:00",
     colacionFin: "15:00",
+    sinColacion: false,
     duracionBloque: 60,
     horasAncla: [],
   };
@@ -117,8 +118,8 @@ const GestionHorariosBase = () => {
             diaSemana: diaNum,
             horaInicio: config.horaInicio,
             horaFin: config.horaFin,
-            colacionInicio: config.colacionInicio || null,
-            colacionFin: config.colacionFin || null,
+            colacionInicio: config.sinColacion ? null : config.colacionInicio || null,
+            colacionFin: config.sinColacion ? null : config.colacionFin || null,
             duracionBloque: Number(config.duracionBloque),
             ...(usaHorasAncla && { horasAncla: config.horasAncla }),
           });
@@ -148,6 +149,8 @@ const GestionHorariosBase = () => {
             horaFin: h.horaFin,
             colacionInicio: h.colacionInicio || "14:00",
             colacionFin: h.colacionFin || "15:00",
+            // Sin colación: vacía o de largo cero (ej. 14:00 a 14:00)
+            sinColacion: !h.colacionInicio || !h.colacionFin || h.colacionFin <= h.colacionInicio,
             duracionBloque: h.duracionBloque,
             horasAncla: (h.horasAncla || []).map((a) => {
               if (typeof a === "string") return { hora: a, serviciosPermitidos: [] };
@@ -250,14 +253,23 @@ const GestionHorariosBase = () => {
                                     <label className="text-xs font-weight-bold text-uppercase">
                                       <Coffee size={10} /> Colación In.
                                     </label>
-                                    <Input type="time" disabled={!estaActivo} value={data.colacionInicio}
+                                    <Input type="time" disabled={!estaActivo || data.sinColacion} value={data.colacionInicio}
                                       onChange={(e) => handleChange(dia.valor, "colacionInicio", e.target.value)} />
+                                    <CustomInput
+                                      type="checkbox"
+                                      id={`sin-colacion-${dia.valor}`}
+                                      label="Sin colación"
+                                      disabled={!estaActivo}
+                                      checked={!!data.sinColacion}
+                                      onChange={(e) => handleChange(dia.valor, "sinColacion", e.target.checked)}
+                                      className="mt-1 small"
+                                    />
                                   </Col>
                                   <Col xs="6" md="2">
                                     <label className="text-xs font-weight-bold text-uppercase">
                                       <Coffee size={10} /> Colación Fin
                                     </label>
-                                    <Input type="time" disabled={!estaActivo} value={data.colacionFin}
+                                    <Input type="time" disabled={!estaActivo || data.sinColacion} value={data.colacionFin}
                                       onChange={(e) => handleChange(dia.valor, "colacionFin", e.target.value)} />
                                   </Col>
                                   <Col xs="6" md="2">
